@@ -1,0 +1,3506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<!-- ─── PRIMARY SEO ─────────────────────────────────────────────────── -->
+<title>Shreyash Srivastava — Security Researcher &amp; Full-Stack Developer</title>
+<meta name="description" content="Portfolio of Shreyash Srivastava — self-taught full-stack developer and aspiring SOC analyst. Browse projects, skills, and experience through an interactive desktop-OS interface, WARFRAME OS." />
+<meta name="keywords" content="Shreyash Srivastava, portfolio, SOC analyst, cybersecurity, full-stack developer, frontend developer, WARFRAME OS" />
+<meta name="author" content="Shreyash Srivastava" />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://shreyash-os.example.com/" />
+
+<!-- ─── OPEN GRAPH / SOCIAL ─────────────────────────────────────────── -->
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Shreyash Srivastava — Security Researcher &amp; Full-Stack Developer" />
+<meta property="og:description" content="Interactive desktop-OS portfolio: projects, skills, and journey from a self-taught full-stack developer and aspiring SOC analyst." />
+<meta property="og:site_name" content="SYSTEM://SHREYASH" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Shreyash Srivastava — Security Researcher &amp; Full-Stack Developer" />
+<meta name="twitter:description" content="Interactive desktop-OS portfolio: projects, skills, and journey from a self-taught full-stack developer and aspiring SOC analyst." />
+
+<!-- ─── THEME / ICONS ───────────────────────────────────────────────── -->
+<meta name="theme-color" content="#0a0b0d" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230a0b0d'/%3E%3Ctext x='50' y='64' font-size='54' text-anchor='middle' fill='%237cffb2' font-family='monospace'%3ES%3C/text%3E%3C/svg%3E" />
+
+<!-- ─── FONTS: preconnect + single non-blocking stylesheet load ───────── -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap" media="print" onload="this.media='all'" />
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap" /></noscript>
+
+<style>
+  :root {
+    --void: #0a0b0d;
+    --panel: #131519;
+    --panel-raised: #1b1e24;
+    --panel-sunken: #0d0e11;
+    --line: #262a31;
+    --line-strong: #363c46;
+    --text-hi: #e8eaed;
+    --text-lo: #8a8f98;
+    --text-faint: #565b64;
+    --phosphor: #7cffb2;
+    --phosphor-dim: #4ba57c;
+    --signal: #5b8cff;
+    --signal-dim: #3f5fa8;
+    --error: #ff6b6b;
+    --warn: #ffb454;
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --focus-ring: 0 0 0 2px var(--void), 0 0 0 4px var(--phosphor);
+  }
+
+  /* ─── ACCESSIBILITY BASELINES ─────────────────────────────────────── */
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+  }
+  .skip-link {
+    position: fixed; top: -60px; left: 12px; z-index: 10000;
+    background: var(--panel-raised); color: var(--text-hi);
+    border: 1px solid var(--phosphor-dim); border-radius: 6px;
+    padding: 10px 16px; font-family: 'JetBrains Mono', monospace; font-size: 12px;
+    text-decoration: none; transition: top 0.2s var(--ease);
+  }
+  .skip-link:focus { top: 12px; }
+
+  /* Consistent, visible keyboard focus everywhere — mouse users don't see it */
+  a:focus-visible, button:focus-visible, input:focus-visible,
+  textarea:focus-visible, [tabindex]:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
+    border-radius: 4px;
+  }
+  a:focus:not(:focus-visible), button:focus:not(:focus-visible) { outline: none; }
+
+  /* Respect the OS-level "reduce motion" preference: kill decorative/looping
+     animation and swap smooth transforms for instant state changes. */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+    #wallpaper canvas { display: none; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--void);
+    color: var(--text-hi);
+    overflow: hidden;
+    width: 100vw;
+    height: 100vh;
+    user-select: none;
+    cursor: default;
+  }
+
+  /* ─── BOOT SCREEN ─────────────────────────────────────────────────── */
+  #boot {
+    position: fixed; inset: 0; z-index: 9999;
+    background: var(--void);
+    display: flex; align-items: center; justify-content: center;
+    transition: opacity 0.45s var(--ease);
+  }
+  #boot.fade-out { opacity: 0; pointer-events: none; }
+  #boot.gone { display: none; }
+
+  .boot-grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(to right, var(--line) 1px, transparent 1px),
+                      linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+    background-size: 40px 40px; opacity: .12;
+  }
+  .boot-scanlines {
+    position: absolute; inset: 0;
+    background-image: repeating-linear-gradient(to bottom, rgba(255,255,255,0.025) 0px, rgba(255,255,255,0.025) 1px, transparent 1px, transparent 3px);
+    pointer-events: none;
+  }
+  .boot-vignette {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at center, transparent 40%, rgba(10,11,13,0.85) 100%);
+    pointer-events: none;
+  }
+  .boot-content {
+    position: relative; z-index: 10;
+    display: flex; flex-direction: column; align-items: center; gap: 32px;
+    width: 100%; max-width: 440px; padding: 0 24px;
+  }
+  .boot-identity {
+    display: flex; align-items: center; gap: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--text-lo);
+  }
+  .status-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--phosphor); position: relative; display: inline-flex;
+  }
+  .status-dot.pulse::after {
+    content: ''; position: absolute; inset: 0; border-radius: 50%;
+    background: var(--phosphor); animation: ping 1.2s ease-out infinite; opacity: .6;
+  }
+  @keyframes ping {
+    0% { transform: scale(1); opacity: .6; }
+    100% { transform: scale(2.5); opacity: 0; }
+  }
+  .boot-stages { width: 100%; display: flex; flex-direction: column; gap: 14px; }
+  .boot-line {
+    display: flex; flex-direction: column; gap: 6px;
+    opacity: 0; transform: translateY(6px);
+    transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
+  }
+  .boot-line.visible { opacity: 1; transform: translateY(0); }
+  .boot-line-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+    display: flex; justify-content: space-between; color: var(--text-lo);
+  }
+  .boot-line-label span { color: var(--phosphor-dim); }
+  .boot-line-track {
+    height: 2px; background: var(--panel-raised); border-radius: 1px; overflow: hidden;
+  }
+  .boot-line-fill {
+    height: 100%; background: var(--phosphor); border-radius: 1px;
+    width: 0; transition: width 0.28s var(--ease);
+  }
+  .boot-line.complete .boot-line-fill { width: 100%; }
+  .boot-line.active .boot-line-fill { width: 60%; }
+  .boot-access {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 18px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--phosphor); text-align: center;
+    opacity: 0; transform: scale(0.97);
+    transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
+  }
+  .boot-access.show { opacity: 1; transform: scale(1); }
+  .boot-corners { position: absolute; inset: 24px; pointer-events: none; }
+  .corner { position: absolute; width: 12px; height: 12px; border-color: var(--phosphor-dim); }
+  .corner.tl { top: 0; left: 0; border-top: 2px solid; border-left: 2px solid; }
+  .corner.tr { top: 0; right: 0; border-top: 2px solid; border-right: 2px solid; }
+  .corner.bl { bottom: 0; left: 0; border-bottom: 2px solid; border-left: 2px solid; }
+  .corner.br { bottom: 0; right: 0; border-bottom: 2px solid; border-right: 2px solid; }
+
+  /* ─── DESKTOP ─────────────────────────────────────────────────────── */
+  #desktop {
+    position: fixed; inset: 0;
+    display: flex; flex-direction: column;
+    opacity: 0; transition: opacity 0.45s var(--ease);
+  }
+  #desktop.visible { opacity: 1; }
+
+  /* Wallpaper - deep space grid with aurora */
+  #wallpaper {
+    position: absolute; inset: 0; z-index: 0;
+    background: var(--void);
+    overflow: hidden;
+  }
+  #wallpaper canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .wp-grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(to right, var(--line) 1px, transparent 1px),
+                      linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+    background-size: 40px 40px; opacity: .08; pointer-events: none;
+  }
+  .wp-scanlines {
+    position: absolute; inset: 0;
+    background-image: repeating-linear-gradient(to bottom, rgba(255,255,255,0.018) 0, rgba(255,255,255,0.018) 1px, transparent 1px, transparent 3px);
+    pointer-events: none;
+  }
+  .wp-vignette {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 80% at 50% 50%, transparent 30%, rgba(10,11,13,0.7) 100%);
+    pointer-events: none;
+  }
+
+  /* ─── TASKBAR ──────────────────────────────────────────────────────── */
+  #taskbar {
+    position: relative; z-index: 200;
+    height: 42px; background: rgba(13,14,17,0.92);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(16px);
+    display: flex; align-items: center;
+    padding: 0 16px; gap: 12px;
+    flex-shrink: 0;
+  }
+  .taskbar-brand {
+    display: flex; align-items: center; gap: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--text-hi); cursor: pointer; padding: 4px 8px;
+    border-radius: 3px; transition: background 0.15s;
+    background: none; border: none; appearance: none;
+  }
+  .taskbar-brand:hover { background: var(--panel-raised); }
+  .taskbar-brand:focus-visible { background: var(--panel-raised); box-shadow: var(--focus-ring); }
+  .taskbar-sep { width: 1px; height: 20px; background: var(--line); flex-shrink: 0; }
+  .taskbar-tasks { flex: 1; display: flex; align-items: center; gap: 4px; overflow: hidden; }
+  .taskbar-task {
+    display: flex; align-items: center; gap: 6px;
+    padding: 3px 10px; border-radius: 3px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--text-lo); cursor: pointer; border: 1px solid transparent;
+    transition: all 0.15s; white-space: nowrap; max-width: 140px;
+  }
+  .taskbar-task:hover { background: var(--panel-raised); color: var(--text-hi); }
+  .taskbar-task.active { background: var(--panel-raised); color: var(--phosphor); border-color: var(--line); }
+  .taskbar-task .task-dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
+  .taskbar-clock {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; letter-spacing: 0.12em;
+    color: var(--text-lo); white-space: nowrap;
+    display: flex; flex-direction: column; align-items: flex-end; gap: 1px;
+  }
+  .clock-time { color: var(--text-hi); font-size: 11px; }
+  .clock-date { font-size: 9px; color: var(--text-faint); }
+
+  /* ─── DESKTOP AREA ─────────────────────────────────────────────────── */
+  #desktop-area {
+    position: relative; z-index: 1;
+    flex: 1; overflow: hidden;
+  }
+
+  /* ─── TERMINAL WIDGET (permanent looping boot-log readout) ──────────── */
+  #terminal-widget {
+    position: absolute; left: 20px; bottom: 20px; z-index: 8;
+    width: 250px;
+    background: var(--panel-sunken);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 12px 14px;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.45);
+    /* Sits behind windows/dock but above the wallpaper — matches
+       #icon-grid's z-index band so neither one unexpectedly occludes
+       the other when windows are closed. */
+  }
+  /* Between the "hide entirely" breakpoint (720px, below) and a
+     comfortably wide desktop, the centered dock's left edge can creep
+     close enough to this card's right edge to visually collide — shrink
+     and drop it to avoid that squeeze rather than relying on luck. */
+  @media (max-width: 1100px) {
+    #terminal-widget { width: 190px; padding: 10px 12px; }
+    .tw-body { min-height: 60px; font-size: 10px; }
+  }
+  .tw-head {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 8px;
+  }
+  .tw-title {
+    font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--text-faint);
+    display: flex; align-items: center; gap: 6px;
+  }
+  .tw-title .status-dot { width: 5px; height: 5px; }
+  .tw-copy-btn {
+    width: 22px; height: 22px; border-radius: 6px; border: 1px solid var(--line);
+    background: var(--panel); color: var(--text-faint);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: color 0.15s, border-color 0.15s, background 0.15s;
+    flex-shrink: 0;
+  }
+  .tw-copy-btn:hover { color: var(--phosphor); border-color: var(--phosphor-dim); background: rgba(124,255,178,0.06); }
+  .tw-copy-btn:focus-visible { box-shadow: var(--focus-ring); }
+  .tw-copy-btn svg { width: 11px; height: 11px; stroke: currentColor; stroke-width: 1.6; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .tw-copy-btn.copied { color: var(--phosphor); border-color: var(--phosphor-dim); }
+  .tw-body {
+    font-family: 'JetBrains Mono', monospace; font-size: 10.5px; line-height: 1.9;
+    color: var(--phosphor-dim); min-height: 72px;
+  }
+  .tw-body .tw-line { white-space: pre; color: var(--text-lo); }
+  .tw-body .tw-line .tw-caret { color: var(--phosphor); }
+  .tw-body .tw-line.tw-done { color: var(--phosphor-dim); }
+  /* Blinking caret at the end of the line currently being typed */
+  .tw-caret {
+    display: inline-block; width: 6px; margin-left: 1px;
+    animation: twBlink 1s step-end infinite;
+  }
+  @keyframes twBlink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+
+  @media (max-width: 720px) {
+    /* Real estate is tight and windows auto-maximize at this breakpoint —
+       a permanent decorative widget would just compete with the dock. */
+    #terminal-widget { display: none; }
+  }
+
+  /* ─── DESKTOP ICONS ─────────────────────────────────────────────────── */
+  #icon-grid {
+    position: absolute; top: 20px; right: 20px;
+    display: flex; flex-direction: column; gap: 8px; z-index: 10;
+  }
+  .desk-icon {
+    display: flex; flex-direction: column; align-items: center; gap: 5px;
+    padding: 8px 10px; border-radius: 6px; cursor: pointer;
+    transition: background 0.15s var(--ease), transform 0.15s var(--ease);
+    width: 76px;
+    /* button reset */
+    background: none; border: none; font: inherit; color: inherit; appearance: none;
+  }
+  .desk-icon:hover { background: rgba(124,255,178,0.08); transform: scale(1.04); }
+  .desk-icon:active { transform: scale(0.96); }
+  .desk-icon:focus-visible { background: rgba(124,255,178,0.1); box-shadow: var(--focus-ring); }
+  .desk-icon-img {
+    width: 44px; height: 44px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; transition: transform 0.15s;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+  }
+  .desk-icon-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--text-hi); text-align: center;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.8);
+    line-height: 1.3;
+  }
+
+  /* ─── DOCK ─────────────────────────────────────────────────────────── */
+  #dock {
+    position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%);
+    z-index: 100;
+    display: flex; align-items: flex-end; gap: 6px;
+    padding: 10px 14px;
+    background: rgba(19,21,25,0.85);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 8px 40px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.03) inset;
+  }
+  .dock-item {
+    position: relative; display: flex; flex-direction: column; align-items: center;
+    cursor: pointer; transition: transform 0.2s var(--ease);
+    --scale: 1;
+    /* button reset */
+    background: none; border: none; font: inherit; color: inherit; padding: 0; appearance: none;
+  }
+  .dock-item:focus-visible .dock-icon { box-shadow: var(--focus-ring); }
+  .dock-item:focus-visible .dock-label { opacity: 1; transform: translateY(0) scale(1); }
+  .dock-icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px;
+    transform: scale(var(--scale));
+    transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+    box-shadow: 0 3px 12px rgba(0,0,0,0.4);
+  }
+  .dock-item:hover .dock-icon { box-shadow: 0 6px 24px rgba(0,0,0,0.5); }
+  .dock-label {
+    position: absolute; bottom: calc(100% + 8px);
+    background: var(--panel-raised); border: 1px solid var(--line);
+    padding: 3px 8px; border-radius: 4px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--text-hi); white-space: nowrap;
+    opacity: 0; transform: translateY(4px) scale(0.95);
+    transition: opacity 0.15s, transform 0.15s var(--ease);
+    pointer-events: none;
+  }
+  .dock-item:hover .dock-label { opacity: 1; transform: translateY(0) scale(1); }
+  .dock-dot {
+    width: 4px; height: 4px; border-radius: 50%; background: var(--phosphor);
+    margin-top: 4px; opacity: 0; transition: opacity 0.15s;
+  }
+  .dock-dot.open { opacity: 1; }
+  .dock-sep { width: 1px; height: 32px; background: var(--line); margin: 0 2px; align-self: center; }
+
+  /* ─── WINDOWS ───────────────────────────────────────────────────────── */
+  .window {
+    position: absolute;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.03) inset,
+      0 0 0 1px rgba(0,0,0,0.3),
+      0 6px 16px rgba(0,0,0,0.35),
+      0 18px 45px rgba(0,0,0,0.5);
+    display: flex; flex-direction: column;
+    overflow: hidden; min-width: 320px; min-height: 200px;
+    opacity: 0;
+    transform: scale(0.9) translateY(14px);
+    transform-origin: var(--origin-x, 50%) var(--origin-y, 50%);
+    transition:
+      opacity 0.22s var(--ease),
+      transform 0.32s var(--ease),
+      box-shadow 0.28s var(--ease),
+      border-color 0.28s var(--ease),
+      filter 0.28s var(--ease),
+      left 0.22s var(--ease), top 0.22s var(--ease),
+      width 0.22s var(--ease), height 0.22s var(--ease);
+    pointer-events: none;
+    will-change: transform, opacity;
+    filter: saturate(0.85) brightness(0.86);
+  }
+  /* while user is actively dragging/resizing, kill layout transitions so it tracks the cursor 1:1 */
+  .window.interacting {
+    transition: opacity 0.22s var(--ease), box-shadow 0.28s var(--ease), border-color 0.28s var(--ease), filter 0.28s var(--ease);
+  }
+  .window.open { opacity: 1; transform: scale(1) translateY(0); pointer-events: all; }
+  .window.minimizing {
+    opacity: 0;
+    transform: scale(0.92) translateY(16px);
+    transition: opacity 0.2s var(--ease), transform 0.22s cubic-bezier(0.4, 0, 1, 1);
+  }
+  .window.focused {
+    border-color: var(--line-strong);
+    filter: saturate(1) brightness(1);
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.05) inset,
+      0 0 0 1px rgba(0,0,0,0.4),
+      0 10px 24px rgba(0,0,0,0.45),
+      0 30px 70px rgba(0,0,0,0.65),
+      0 0 44px rgba(124,255,178,0.05);
+    z-index: 50;
+  }
+  .window.dragging, .window.resizing {
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.06) inset,
+      0 0 0 1px rgba(0,0,0,0.45),
+      0 20px 40px rgba(0,0,0,0.5),
+      0 46px 100px rgba(0,0,0,0.7);
+  }
+  .window.maximized { border-radius: 0 !important; }
+  .window.snap-preview-source { opacity: 0.55; }
+
+  .win-titlebar {
+    display: flex; align-items: center;
+    padding: 0 12px; height: 36px; flex-shrink: 0;
+    background: var(--panel-raised);
+    border-bottom: 1px solid var(--line);
+    cursor: grab; gap: 8px;
+    -webkit-user-select: none; user-select: none;
+  }
+  .win-titlebar:active { cursor: grabbing; }
+  .win-controls { display: flex; gap: 6px; flex-shrink: 0; }
+  .win-btn {
+    width: 12px; height: 12px; border-radius: 50%; border: none; cursor: pointer;
+    transition: opacity 0.15s, transform 0.1s; opacity: 0.85;
+    display: flex; align-items: center; justify-content: center; font-size: 8px;
+    position: relative;
+  }
+  /* Invisible padded hit-area so the visual traffic-light stays 12px but the
+     tappable/clickable target meets the ~24px minimum (WCAG 2.5.5 / touch UX). */
+  .win-btn::before {
+    content: ''; position: absolute; inset: -6px; border-radius: 50%;
+  }
+  .win-btn:focus-visible { box-shadow: var(--focus-ring); }
+  .win-btn::after {
+    content: ''; position: absolute; inset: 0; border-radius: 50%;
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.25) inset;
+  }
+  .win-btn svg {
+    width: 7px; height: 7px; opacity: 0; transition: opacity 0.1s;
+    stroke: rgba(0,0,0,0.62); stroke-width: 1.4; fill: none;
+    stroke-linecap: round; stroke-linejoin: round;
+    pointer-events: none;
+  }
+  /* Reveal glyphs on hover OR keyboard focus of the cluster — hover-only
+     would leave keyboard users tabbing through invisible buttons. */
+  .win-controls:hover .win-btn svg,
+  .win-controls:focus-within .win-btn svg { opacity: 1; }
+  .win-btn:hover { opacity: 1; transform: scale(1.1); }
+  .win-btn:active { transform: scale(0.94); }
+  .win-btn.close { background: #ff6b6b; }
+  .win-btn.minimize { background: #ffb454; }
+  .win-btn.maximize { background: #7cffb2; }
+  /* Once a window is maximized its restore-glyph button stays visually
+     "on" at a glance (subtle inset ring) even before hover/focus reveals
+     the icon — a static dot alone doesn't communicate state. */
+  .win-btn.maximize[aria-pressed="true"]::after {
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.25) inset, 0 0 0 1.5px rgba(0,0,0,0.18);
+  }
+  .win-title {
+    flex: 1; font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--text-lo); overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+    text-align: center;
+    transition: color 0.2s;
+  }
+  .window.focused .win-title { color: var(--text-hi); }
+  .win-status { display: flex; align-items: center; gap: 5px; width: 46px; justify-content: flex-end; }
+  .win-body {
+    flex: 1; overflow: auto; position: relative;
+    scrollbar-width: thin; scrollbar-color: var(--panel-raised) transparent;
+  }
+  .win-scanlines {
+    position: absolute; inset: 0; pointer-events: none;
+    background-image: repeating-linear-gradient(to bottom, rgba(255,255,255,0.015) 0, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 3px);
+  }
+
+  /* 8-way resize handles: 4 edges + 4 corners, invisible hit areas */
+  .win-resize-handle { position: absolute; z-index: 5; }
+  .rh-n  { top: -4px; left: 8px; right: 8px; height: 8px; cursor: ns-resize; }
+  .rh-s  { bottom: -4px; left: 8px; right: 8px; height: 8px; cursor: ns-resize; }
+  .rh-e  { top: 8px; bottom: 8px; right: -4px; width: 8px; cursor: ew-resize; }
+  .rh-w  { top: 8px; bottom: 8px; left: -4px; width: 8px; cursor: ew-resize; }
+  .rh-ne { top: -5px; right: -5px; width: 14px; height: 14px; cursor: nesw-resize; }
+  .rh-nw { top: -5px; left: -5px; width: 14px; height: 14px; cursor: nwse-resize; }
+  .rh-se { bottom: -5px; right: -5px; width: 16px; height: 16px; cursor: nwse-resize; }
+  .rh-sw { bottom: -5px; left: -5px; width: 14px; height: 14px; cursor: nesw-resize; }
+  .rh-se::before {
+    content: ''; position: absolute; bottom: 5px; right: 5px;
+    width: 6px; height: 6px;
+    border-right: 2px solid var(--line-strong); border-bottom: 2px solid var(--line-strong);
+    opacity: 0.7;
+  }
+  .window.maximized .win-resize-handle { display: none; }
+
+  /* ─── SNAP OVERLAY ─────────────────────────────────────────────────── */
+  #snap-overlay {
+    position: absolute; z-index: 999; pointer-events: none;
+    background: rgba(91,140,255,0.16);
+    border: 2px solid var(--signal);
+    border-radius: 8px;
+    box-shadow: 0 0 0 1px rgba(91,140,255,0.3) inset, 0 0 30px rgba(91,140,255,0.25);
+    opacity: 0; transform: scale(0.98);
+    transition: opacity 0.15s var(--ease), transform 0.15s var(--ease),
+                left 0.15s var(--ease), top 0.15s var(--ease),
+                width 0.15s var(--ease), height 0.15s var(--ease);
+  }
+  #snap-overlay.show { opacity: 1; transform: scale(1); }
+
+  /* ─── BLUR-ON-BLUR: unfocused windows dim & desaturate slightly ─────── */
+  .win-body { transition: filter 0.25s var(--ease); }
+
+  /* ─── CONTENT STYLES ─────────────────────────────────────────────────── */
+  .content { padding: 20px; }
+  .c-mono { font-family: 'JetBrains Mono', monospace; }
+  .c-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--phosphor); margin-bottom: 4px;
+  }
+  .c-h1 { font-family: 'JetBrains Mono', monospace; font-size: 22px; color: var(--text-hi); font-weight: 600; line-height: 1.2; }
+  .c-h2 { font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--text-hi); font-weight: 500; letter-spacing: 0.06em; }
+  .c-p { font-size: 13px; line-height: 1.7; color: var(--text-lo); margin-bottom: 12px; }
+  .c-divider { height: 1px; background: var(--line); margin: 16px 0; }
+  .c-tag {
+    display: inline-block; font-family: 'JetBrains Mono', monospace;
+    font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--phosphor-dim); background: rgba(124,255,178,0.08);
+    border: 1px solid rgba(124,255,178,0.2); padding: 2px 8px; border-radius: 3px;
+    margin: 2px;
+  }
+  .c-tag.signal { color: var(--signal); background: rgba(91,140,255,0.08); border-color: rgba(91,140,255,0.2); }
+
+  /* Projects grid */
+  .proj-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .proj-card {
+    background: var(--panel-sunken); border: 1px solid var(--line);
+    border-radius: 6px; padding: 14px;
+    transition: border-color 0.15s, background 0.15s;
+    cursor: pointer;
+  }
+  .proj-card:hover { border-color: var(--phosphor-dim); background: rgba(124,255,178,0.04); }
+  .proj-state { display: flex; align-items: center; gap: 5px; margin-bottom: 8px; }
+  .proj-state-dot { width: 6px; height: 6px; border-radius: 50%; }
+  .proj-state-dot.active { background: var(--phosphor); }
+  .proj-state-dot.idle { background: var(--text-faint); }
+  .proj-name { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500; color: var(--text-hi); margin-bottom: 4px; }
+  .proj-desc { font-size: 11px; line-height: 1.5; color: var(--text-faint); }
+
+  /* ─── PREMIUM PROJECT CARDS ────────────────────────────────────────── */
+  .proj-wrap { padding: 20px 20px 26px; }
+  /* align-items:start stops a tall card from stretching its row-mate to
+     match height — each card's intrinsic content length now varies a lot
+     (problem/solution/features/lessons stacks), so equal-height rows would
+     force awkward empty space into the shorter card. */
+  .proj-grid-premium { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+
+  .pcard {
+    position: relative;
+    background: linear-gradient(160deg, var(--panel-raised), var(--panel-sunken));
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 16px;
+    cursor: pointer;
+    overflow: hidden;
+    opacity: 0; transform: translateY(10px);
+    animation: pcardIn 0.5s var(--ease) forwards;
+    transition: border-color 0.22s var(--ease), transform 0.22s var(--ease), box-shadow 0.22s var(--ease);
+    /* button reset — was a styled <div>, now a real <button> for keyboard access */
+    display: block; width: 100%; text-align: left; font: inherit; color: inherit; appearance: none;
+  }
+  @keyframes pcardIn { to { opacity: 1; transform: translateY(0); } }
+  .pcard:hover {
+    border-color: var(--phosphor-dim);
+    transform: translateY(-3px);
+    box-shadow: 0 14px 34px rgba(0,0,0,0.4), 0 0 0 1px rgba(124,255,178,0.08);
+  }
+  .pcard:active { transform: translateY(-1px) scale(0.995); }
+  .pcard:focus-visible { box-shadow: var(--focus-ring); }
+
+  .pcard-glow {
+    position: absolute; top: -40%; right: -30%; width: 65%; height: 140%;
+    background: radial-gradient(circle, rgba(124,255,178,0.08), transparent 65%);
+    pointer-events: none; opacity: 0; transition: opacity 0.3s var(--ease);
+  }
+  .pcard:hover .pcard-glow { opacity: 1; }
+
+  .pcard-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 10px; position: relative; z-index: 1; }
+  .pcard-head { display: flex; align-items: center; gap: 8px; }
+  .pcard-icon {
+    width: 30px; height: 30px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center; font-size: 15px;
+    background: var(--panel); border: 1px solid var(--line);
+    box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+    flex-shrink: 0;
+  }
+  .pcard-state { display: flex; align-items: center; gap: 5px; font-family:'JetBrains Mono',monospace; font-size: 8px; letter-spacing: 0.12em; text-transform: uppercase; }
+  .pcard-state-dot { width: 6px; height: 6px; border-radius: 50%; }
+  .pcard-state.active .pcard-state-dot { background: var(--phosphor); animation: dotPulse 2s ease-in-out infinite; }
+  .pcard-state.active { color: var(--phosphor-dim); }
+  .pcard-state.idle .pcard-state-dot { background: var(--text-faint); }
+  .pcard-state.idle { color: var(--text-faint); }
+
+  .pcard-name { font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 600; color: var(--text-hi); letter-spacing: 0.02em; position: relative; z-index: 1; }
+
+  /* Top-right icon button that copies a plain-text summary of the card.
+     Sits on its own — must not trigger the card's own onclick navigation,
+     so its handler stops propagation. Sized to the same ~24px min touch
+     target used elsewhere (see .win-btn::before comment) via padding. */
+  .pcard-copy-btn {
+    position: relative; z-index: 2; flex-shrink: 0;
+    width: 26px; height: 26px; border-radius: 7px; border: 1px solid var(--line);
+    background: var(--panel-sunken); color: var(--text-faint);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: color 0.15s, border-color 0.15s, background 0.15s;
+  }
+  .pcard-copy-btn:hover { color: var(--phosphor); border-color: var(--phosphor-dim); background: rgba(124,255,178,0.06); }
+  .pcard-copy-btn:focus-visible { box-shadow: var(--focus-ring); }
+  .pcard-copy-btn svg { width: 13px; height: 13px; stroke: currentColor; stroke-width: 1.6; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .pcard-copy-btn.copied { color: var(--phosphor); border-color: var(--phosphor-dim); }
+
+  /* ── Label-stack body: Problem → Solution → Features → Lessons Learned,
+     each a bold label line followed by plain value line(s), separated by a
+     small ↓ connector glyph — mirrors a terminal/spec-sheet readout rather
+     than prose paragraphs, so a recruiter can scan it in seconds. */
+  .pcard-stack { position: relative; z-index: 1; display: flex; flex-direction: column; }
+  .pcard-stack-label {
+    font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 700;
+    letter-spacing: 0.04em; color: var(--phosphor-dim); margin-top: 12px; margin-bottom: 5px;
+  }
+  .pcard-stack-line {
+    font-size: 11px; line-height: 1.55; color: var(--text-lo); margin-bottom: 3px;
+    max-width: 62ch; /* keeps prose readable even in the full-width hero card */
+  }
+  .pcard-stack-connector {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text-faint);
+    margin: 4px 0; line-height: 1;
+  }
+  .pcard-stack-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 14px; position: relative; z-index: 1; }
+  .pcard-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 14px; position: relative; z-index: 1; }
+  .pcard-cta { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--phosphor-dim); display: flex; align-items: center; gap: 4px; transition: gap 0.15s var(--ease); }
+  .pcard:hover .pcard-cta { gap: 7px; color: var(--phosphor); }
+
+  /* Hero card — WARFRAME OS gets the spotlight, full width, elevated */
+  .pcard.hero {
+    grid-column: 1 / -1;
+    background: linear-gradient(135deg, rgba(124,255,178,0.09), rgba(91,140,255,0.06) 60%, var(--panel-sunken));
+    border: 1px solid rgba(124,255,178,0.3);
+    padding: 22px 24px;
+    box-shadow: 0 0 0 1px rgba(124,255,178,0.06), 0 20px 50px rgba(0,0,0,0.4);
+  }
+  .pcard.hero::before {
+    content: '';
+    position: absolute; inset: 0; border-radius: 10px; padding: 1px;
+    background: linear-gradient(120deg, rgba(124,255,178,0.5), rgba(91,140,255,0.3), transparent 60%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+    opacity: 0.7; pointer-events: none;
+  }
+  .pcard.hero:hover { transform: translateY(-4px); box-shadow: 0 24px 60px rgba(0,0,0,0.5), 0 0 40px rgba(124,255,178,0.1); }
+  .pcard-hero-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: 'JetBrains Mono', monospace; font-size: 8.5px; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--phosphor); background: rgba(124,255,178,0.12); border: 1px solid rgba(124,255,178,0.3);
+    padding: 3px 9px; border-radius: 20px; margin-bottom: 10px; position: relative; z-index: 1;
+  }
+  .pcard.hero .pcard-icon { width: 44px; height: 44px; font-size: 22px; border-color: rgba(124,255,178,0.35); }
+  .pcard.hero .pcard-name { font-size: 18px; }
+
+  @media (max-width: 640px) {
+    .proj-grid-premium { grid-template-columns: 1fr; }
+    .pcard.hero { grid-column: 1; }
+  }
+
+  /* ─── PROJECT DETAIL PAGE ─────────────────────────────────────────── */
+  .pdetail { padding: 0 0 30px; }
+  .pdetail-hero {
+    padding: 22px 22px 18px;
+    background: linear-gradient(160deg, rgba(124,255,178,0.06), transparent 70%);
+    border-bottom: 1px solid var(--line);
+  }
+  .pdetail-back {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--text-lo); cursor: pointer; margin-bottom: 16px;
+    padding: 5px 10px; border-radius: 5px; border: 1px solid var(--line);
+    background: var(--panel-sunken); transition: all 0.15s var(--ease);
+  }
+  .pdetail-back:hover { color: var(--phosphor); border-color: var(--phosphor-dim); background: rgba(124,255,178,0.06); }
+  .pdetail-back:focus-visible { box-shadow: var(--focus-ring); }
+  .pdetail-top { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 10px; }
+  .pdetail-icon {
+    width: 50px; height: 50px; border-radius: 11px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; font-size: 24px;
+    background: var(--panel); border: 1px solid var(--line); box-shadow: 0 4px 14px rgba(0,0,0,0.35);
+  }
+  .pdetail-name { font-family: 'JetBrains Mono', monospace; font-size: 19px; font-weight: 600; color: var(--text-hi); margin-bottom: 4px; }
+  .pdetail-tagline { font-size: 12px; color: var(--text-lo); line-height: 1.55; max-width: 60ch; }
+  .pdetail-links { display: flex; gap: 8px; margin-top: 14px; }
+  .pdetail-link {
+    display: flex; align-items: center; gap: 6px;
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 7px 13px; border-radius: 6px; cursor: pointer; text-decoration: none;
+    border: 1px solid var(--line); color: var(--text-hi); background: var(--panel-sunken);
+    transition: all 0.15s var(--ease);
+  }
+  .pdetail-link.primary { color: var(--void); background: var(--phosphor); border-color: var(--phosphor); font-weight: 600; }
+  .pdetail-link.primary:hover { background: #93ffc2; }
+  .pdetail-link:not(.primary):hover { border-color: var(--phosphor-dim); color: var(--phosphor); }
+
+  .pdetail-body { padding: 22px; display: flex; flex-direction: column; gap: 22px; }
+  .pdetail-section-label {
+    display: flex; align-items: center; gap: 8px; margin-bottom: 10px;
+  }
+  .pdetail-section-label .num {
+    font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--phosphor-dim);
+    width: 20px; height: 20px; border-radius: 5px; border: 1px solid rgba(124,255,178,0.25);
+    background: rgba(124,255,178,0.06); display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .pdetail-section-label .lbl { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-hi); font-weight: 600; }
+  .pdetail-section-line { flex: 1; height: 1px; background: var(--line); }
+  .pdetail-text { font-size: 12.5px; line-height: 1.75; color: var(--text-lo); }
+  .pdetail-text b { color: var(--text-hi); font-weight: 500; }
+
+  .pdetail-stack { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pdetail-feature-list { display: flex; flex-direction: column; gap: 8px; }
+  .pdetail-feature {
+    display: flex; align-items: flex-start; gap: 9px;
+    font-size: 12.5px; color: var(--text-lo); line-height: 1.6;
+    background: var(--panel-sunken); border: 1px solid var(--line); border-radius: 6px; padding: 9px 11px;
+  }
+  .pdetail-feature .fi { color: var(--phosphor); flex-shrink: 0; margin-top: 1px; }
+
+  .pdetail-challenge { display: flex; flex-direction: column; gap: 10px; }
+  .pdetail-challenge-item { border-left: 2px solid var(--warn); padding-left: 12px; }
+  .pdetail-challenge-item .ct { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--warn); margin-bottom: 3px; letter-spacing: 0.02em; }
+  .pdetail-challenge-item .cd { font-size: 12px; color: var(--text-lo); line-height: 1.6; }
+
+  .pdetail-lessons { display: flex; flex-direction: column; gap: 8px; }
+  .pdetail-lesson {
+    display: flex; align-items: flex-start; gap: 9px;
+    font-size: 12.5px; color: var(--text-lo); line-height: 1.6;
+  }
+  .pdetail-lesson .li { color: var(--signal); flex-shrink: 0; margin-top: 1px; }
+
+  .pdetail-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .pdetail-gallery-item {
+    aspect-ratio: 4/3; border-radius: 7px; border: 1px solid var(--line);
+    display: flex; align-items: center; justify-content: center; font-size: 22px;
+    background: var(--panel-sunken); position: relative; overflow: hidden;
+    transition: border-color 0.15s var(--ease), transform 0.15s var(--ease);
+  }
+  .pdetail-gallery-item:hover { border-color: var(--phosphor-dim); transform: scale(1.02); }
+  .pdetail-gallery-item::after { content: attr(data-label); position: absolute; bottom: 5px; left: 6px; right: 6px; font-family:'JetBrains Mono',monospace; font-size: 7.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-faint); }
+
+  /* Terminal */
+  #terminal-win .win-body { background: var(--panel-sunken); }
+  .term-wrap { padding: 14px 16px; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.8; }
+  .term-line { color: var(--text-lo); }
+  .term-line.prompt { color: var(--phosphor); }
+  .term-line.out { color: var(--text-lo); }
+  .term-line.dim { color: var(--text-faint); }
+  .term-line.err { color: var(--error); }
+  .term-input-line { display: flex; align-items: center; gap: 0; margin-top: 4px; }
+  .term-prompt-sym { color: var(--phosphor); margin-right: 8px; }
+  .term-input {
+    flex: 1; background: none; border: none; outline: none;
+    font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--text-hi);
+    caret-color: var(--phosphor);
+  }
+
+  /* Skills */
+  .skills-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  .skill-item { background: var(--panel-sunken); border: 1px solid var(--line); border-radius: 5px; padding: 10px; }
+  .skill-name { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--text-hi); margin-bottom: 6px; letter-spacing: 0.06em; }
+  .skill-bar { height: 3px; background: var(--line); border-radius: 2px; overflow: hidden; }
+  .skill-fill { height: 100%; background: linear-gradient(90deg, var(--phosphor-dim), var(--phosphor)); border-radius: 2px; transition: width 1s var(--ease); }
+
+  /* ─── SKILLS — SYSTEM STATUS MONITOR ─────────────────────────────────── */
+  .sysmon { padding: 18px 18px 22px; }
+  .sysmon-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--line);
+  }
+  .sysmon-title-block .c-label { margin-bottom: 4px; }
+  .sysmon-title { font-family: 'JetBrains Mono', monospace; font-size: 17px; font-weight: 600; color: var(--text-hi); letter-spacing: 0.02em; }
+  .sysmon-live {
+    display: flex; align-items: center; gap: 6px;
+    font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--phosphor-dim);
+  }
+  .sysmon-live-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--phosphor); position: relative; }
+  .sysmon-live-dot::after {
+    content: ''; position: absolute; inset: 0; border-radius: 50%; background: var(--phosphor);
+    animation: ping 1.4s ease-out infinite; opacity: .6;
+  }
+
+  /* Subsystem rows — the "Frontend / ONLINE" style rows */
+  .sysmon-modules { display: flex; flex-direction: column; gap: 6px; margin-bottom: 20px; }
+  .sysmon-row {
+    display: flex; align-items: center; gap: 12px;
+    background: var(--panel-sunken); border: 1px solid var(--line); border-radius: 6px;
+    padding: 10px 12px;
+    transition: border-color 0.2s var(--ease), background 0.2s var(--ease);
+  }
+  .sysmon-row:hover { border-color: var(--line-strong); }
+  .sysmon-row-icon {
+    width: 30px; height: 30px; border-radius: 6px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; font-size: 14px;
+    background: var(--panel-raised); border: 1px solid var(--line);
+  }
+  .sysmon-row-body { flex: 1; min-width: 0; }
+  .sysmon-row-name {
+    font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 600;
+    color: var(--text-hi); letter-spacing: 0.04em; margin-bottom: 2px;
+  }
+  .sysmon-row-desc { font-size: 10.5px; color: var(--text-faint); }
+  .sysmon-badge {
+    display: flex; align-items: center; gap: 6px; flex-shrink: 0;
+    font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 4px 9px; border-radius: 20px; white-space: nowrap;
+  }
+  .sysmon-badge-dot { width: 6px; height: 6px; border-radius: 50%; position: relative; flex-shrink: 0; }
+
+  /* ONLINE state — steady phosphor glow pulse */
+  .sysmon-badge.online { color: var(--phosphor); background: rgba(124,255,178,0.08); border: 1px solid rgba(124,255,178,0.25); }
+  .sysmon-badge.online .sysmon-badge-dot { background: var(--phosphor); animation: dotPulse 2s ease-in-out infinite; }
+  .sysmon-badge.online .sysmon-badge-dot::after { content:''; position:absolute; inset:-3px; border-radius:50%; border:1px solid rgba(124,255,178,0.35); animation: ringExpand 2s ease-out infinite; }
+
+  /* TRAINING state — amber, faster blink, sweeping shimmer */
+  .sysmon-badge.training { color: var(--warn); background: rgba(255,180,84,0.08); border: 1px solid rgba(255,180,84,0.3); position: relative; overflow: hidden; }
+  .sysmon-badge.training .sysmon-badge-dot { background: var(--warn); animation: dotBlink 0.9s steps(1) infinite; }
+  .sysmon-badge.training::before {
+    content: ''; position: absolute; top:0; bottom:0; left:-40%; width: 40%;
+    background: linear-gradient(90deg, transparent, rgba(255,180,84,0.25), transparent);
+    animation: shimmer 1.6s linear infinite;
+  }
+
+  @keyframes dotPulse { 0%,100% { opacity: 1; box-shadow: 0 0 6px rgba(124,255,178,0.7); } 50% { opacity: 0.55; box-shadow: 0 0 2px rgba(124,255,178,0.3); } }
+  @keyframes dotBlink { 0%,49% { opacity: 1; } 50%,100% { opacity: 0.3; } }
+  @keyframes ringExpand { 0% { transform: scale(0.8); opacity: 0.8; } 100% { transform: scale(2.2); opacity: 0; } }
+  @keyframes shimmer { 0% { left: -40%; } 100% { left: 120%; } }
+
+  /* Individual stack chips */
+  .sysmon-stack-label {
+    display: flex; align-items: center; gap: 8px; margin-bottom: 10px;
+  }
+  .sysmon-stack-label .c-label { margin-bottom: 0; }
+  .sysmon-stack-line { flex: 1; height: 1px; background: var(--line); }
+
+  .stack-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .stack-chip {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--panel-sunken); border: 1px solid var(--line); border-radius: 6px;
+    padding: 8px 10px;
+    opacity: 0; transform: translateY(6px);
+    animation: chipIn 0.4s var(--ease) forwards;
+    transition: border-color 0.15s var(--ease), transform 0.15s var(--ease), background 0.15s var(--ease);
+  }
+  .stack-chip:hover { border-color: var(--line-strong); transform: translateY(-1px); background: var(--panel-raised); }
+  @keyframes chipIn { to { opacity: 1; transform: translateY(0); } }
+
+  .stack-chip-dot {
+    width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; position: relative;
+  }
+  .stack-chip-dot.on { background: var(--phosphor); animation: dotPulse 2.2s ease-in-out infinite; }
+  .stack-chip-dot.on::after { content:''; position:absolute; inset:-3px; border-radius:50%; border:1px solid rgba(124,255,178,0.3); animation: ringExpand 2.2s ease-out infinite; }
+  .stack-chip-dot.learn { background: var(--warn); animation: dotBlink 0.9s steps(1) infinite; }
+  .stack-chip-dot.core { background: var(--signal); box-shadow: 0 0 5px rgba(91,140,255,0.6); }
+
+  .stack-chip-name { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--text-hi); letter-spacing: 0.03em; }
+  .stack-chip-sub { font-family: 'JetBrains Mono', monospace; font-size: 8px; color: var(--text-faint); letter-spacing: 0.08em; text-transform: uppercase; margin-left: auto; }
+
+  /* ─── ABOUT — STORY TIMELINE ──────────────────────────────────────── */
+  .about-wrap { padding: 24px 22px 32px; }
+  .about-intro { margin-bottom: 28px; }
+  .about-kicker {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--phosphor); display: flex; align-items: center; gap: 6px; margin-bottom: 8px;
+  }
+  .about-kicker .status-dot { width: 6px; height: 6px; }
+  .about-title { font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 600; color: var(--text-hi); line-height: 1.3; margin-bottom: 6px; }
+  .about-sub { font-size: 12.5px; color: var(--text-lo); line-height: 1.6; max-width: 46ch; }
+
+  .story {
+    position: relative;
+    padding-left: 34px;
+  }
+  /* the connecting spine — drawn progressively via clip animation */
+  .story::before {
+    content: '';
+    position: absolute; left: 11px; top: 6px; bottom: 6px; width: 2px;
+    background: linear-gradient(to bottom, var(--line-strong), var(--line) 85%, transparent);
+    border-radius: 2px;
+  }
+  .story::after {
+    content: '';
+    position: absolute; left: 11px; top: 6px; width: 2px; height: 0%;
+    background: linear-gradient(to bottom, var(--phosphor), var(--signal));
+    border-radius: 2px; box-shadow: 0 0 10px rgba(124,255,178,0.5);
+    animation: storyDraw 2.2s var(--ease) 0.3s forwards;
+  }
+  @keyframes storyDraw { to { height: calc(100% - 12px); } }
+
+  .story-node {
+    position: relative;
+    padding-bottom: 30px;
+    opacity: 0; transform: translateX(-14px);
+    animation: storyIn 0.55s var(--ease) forwards;
+  }
+  .story-node:last-child { padding-bottom: 4px; }
+  .story-node:nth-child(1) { animation-delay: 0.25s; }
+  .story-node:nth-child(2) { animation-delay: 0.55s; }
+  .story-node:nth-child(3) { animation-delay: 0.85s; }
+  .story-node:nth-child(4) { animation-delay: 1.15s; }
+  .story-node:nth-child(5) { animation-delay: 1.45s; }
+  .story-node:nth-child(6) { animation-delay: 1.75s; }
+  @keyframes storyIn { to { opacity: 1; transform: translateX(0); } }
+
+  .story-node-marker {
+    position: absolute; left: -34px; top: 0;
+    width: 24px; height: 24px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    background: var(--panel-sunken);
+    border: 2px solid var(--line-strong);
+    z-index: 2;
+    transition: transform 0.2s var(--ease), border-color 0.2s, box-shadow 0.2s;
+  }
+  .story-node:hover .story-node-marker { transform: scale(1.12); }
+
+  .story-node.done .story-node-marker {
+    border-color: var(--phosphor-dim);
+    background: rgba(124,255,178,0.1);
+    box-shadow: 0 0 0 3px rgba(124,255,178,0.08);
+  }
+  .story-node.now .story-node-marker {
+    border-color: var(--phosphor);
+    background: rgba(124,255,178,0.16);
+    box-shadow: 0 0 0 4px rgba(124,255,178,0.12), 0 0 18px rgba(124,255,178,0.35);
+    animation: nodePulse 1.8s ease-in-out infinite;
+  }
+  @keyframes nodePulse {
+    0%, 100% { box-shadow: 0 0 0 4px rgba(124,255,178,0.12), 0 0 18px rgba(124,255,178,0.35); }
+    50% { box-shadow: 0 0 0 7px rgba(124,255,178,0.06), 0 0 26px rgba(124,255,178,0.5); }
+  }
+  .story-node.goal .story-node-marker {
+    border-color: var(--signal);
+    background: rgba(91,140,255,0.14);
+    border-style: dashed;
+  }
+
+  .story-node-body {
+    background: var(--panel-sunken);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 12px 14px;
+    transition: border-color 0.2s var(--ease), background 0.2s var(--ease), transform 0.2s var(--ease);
+  }
+  .story-node:hover .story-node-body {
+    border-color: var(--line-strong);
+    transform: translateX(2px);
+  }
+  .story-node.now .story-node-body { border-color: rgba(124,255,178,0.3); background: rgba(124,255,178,0.03); }
+  .story-node.goal .story-node-body {
+    border-color: rgba(91,140,255,0.3); background: rgba(91,140,255,0.04);
+    border-style: dashed;
+  }
+
+  .story-node-tag {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-family: 'JetBrains Mono', monospace; font-size: 8px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--text-faint); margin-bottom: 5px;
+  }
+  .story-node.done .story-node-tag { color: var(--phosphor-dim); }
+  .story-node.now .story-node-tag { color: var(--phosphor); }
+  .story-node.goal .story-node-tag { color: var(--signal); }
+
+  .story-node-title {
+    font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 600;
+    color: var(--text-hi); margin-bottom: 4px; letter-spacing: 0.01em;
+  }
+  .story-node-desc { font-size: 12px; line-height: 1.6; color: var(--text-lo); }
+  .story-node-desc b { color: var(--text-hi); font-weight: 500; }
+
+  /* the connector arrow between nodes — a small chevron drifting down, only between non-last items */
+  .story-node:not(:last-child) .story-node-body::after {
+    content: '↓';
+    position: absolute; left: -28px; bottom: -22px;
+    font-family: 'JetBrains Mono', monospace; font-size: 11px;
+    color: var(--text-faint); opacity: 0;
+    animation: chevronIn 0.4s var(--ease) forwards;
+  }
+  .story-node:nth-child(1):not(:last-child) .story-node-body::after { animation-delay: 0.7s; }
+  .story-node:nth-child(2):not(:last-child) .story-node-body::after { animation-delay: 1.0s; }
+  .story-node:nth-child(3):not(:last-child) .story-node-body::after { animation-delay: 1.3s; }
+  .story-node:nth-child(4):not(:last-child) .story-node-body::after { animation-delay: 1.6s; }
+  .story-node:nth-child(5):not(:last-child) .story-node-body::after { animation-delay: 1.9s; }
+  @keyframes chevronIn { to { opacity: 0.6; } }
+
+  .story-node.goal .story-node-marker { position: relative; }
+  .story-node.goal .story-node-marker::after {
+    content: '';
+    position: absolute; inset: -6px; border-radius: 50%;
+    border: 1px solid rgba(91,140,255,0.25);
+    animation: goalRing 2.4s ease-out infinite;
+  }
+  @keyframes goalRing {
+    0% { transform: scale(0.85); opacity: 0.8; }
+    100% { transform: scale(1.6); opacity: 0; }
+  }
+
+  /* Journey */
+  .timeline { position: relative; padding-left: 20px; }
+  .timeline::before { content: ''; position: absolute; left: 6px; top: 8px; bottom: 0; width: 1px; background: var(--line); }
+  .tl-item { position: relative; margin-bottom: 20px; }
+  .tl-dot { position: absolute; left: -17px; top: 4px; width: 8px; height: 8px; border-radius: 50%; background: var(--phosphor-dim); border: 2px solid var(--void); }
+  .tl-dot.current { background: var(--phosphor); }
+  .tl-year { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--phosphor-dim); letter-spacing: 0.12em; margin-bottom: 2px; }
+  .tl-title { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--text-hi); font-weight: 500; margin-bottom: 2px; }
+  .tl-desc { font-size: 12px; color: var(--text-lo); line-height: 1.5; }
+
+  /* Contact */
+  .contact-links { display: flex; flex-direction: column; gap: 8px; }
+  .contact-link {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 14px; background: var(--panel-sunken);
+    border: 1px solid var(--line); border-radius: 6px; cursor: pointer;
+    text-decoration: none; color: inherit;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .contact-link:hover { border-color: var(--phosphor-dim); background: rgba(124,255,178,0.04); }
+  .contact-icon { font-size: 18px; width: 24px; text-align: center; }
+  .contact-info { flex: 1; }
+  .contact-platform { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-lo); margin-bottom: 1px; }
+  .contact-value { font-size: 13px; color: var(--text-hi); }
+  .contact-arrow { color: var(--text-faint); font-size: 12px; }
+
+  /* ─── CONTACT.NET — Incoming Transmission ───────────────────────────── */
+  .xmit-wrap {
+    position: relative; height: 100%; display: flex; flex-direction: column;
+    background:
+      radial-gradient(ellipse 120% 60% at 50% -10%, rgba(91,140,255,0.10), transparent 60%),
+      var(--panel-sunken);
+    overflow: hidden;
+  }
+  .xmit-noise {
+    position: absolute; inset: 0; pointer-events: none; z-index: 0; opacity: .5;
+    background-image: repeating-linear-gradient(to bottom, rgba(255,255,255,0.018) 0, rgba(255,255,255,0.018) 1px, transparent 1px, transparent 3px);
+  }
+  .xmit-scan {
+    position: absolute; left: 0; right: 0; height: 60px; z-index: 1; pointer-events: none;
+    background: linear-gradient(to bottom, transparent, rgba(124,255,178,0.05), transparent);
+    animation: xmitScanMove 5s linear infinite;
+  }
+  @keyframes xmitScanMove { 0% { top: -60px; } 100% { top: 100%; } }
+
+  .xmit-header {
+    position: relative; z-index: 2;
+    padding: 16px 20px 14px; border-bottom: 1px solid var(--line);
+    display: flex; flex-direction: column; gap: 8px; flex-shrink: 0;
+  }
+  .xmit-tag {
+    display: flex; align-items: center; gap: 8px;
+    font-family: 'JetBrains Mono', monospace; font-size: 10px;
+    letter-spacing: 0.14em; text-transform: uppercase; color: var(--phosphor-dim);
+  }
+  .xmit-tag .status-dot { width: 6px; height: 6px; }
+  .xmit-title-row { display: flex; align-items: baseline; gap: 10px; }
+  .xmit-title {
+    font-family: 'JetBrains Mono', monospace; font-size: 19px; font-weight: 600;
+    color: var(--text-hi); letter-spacing: 0.01em;
+  }
+  .xmit-title .blink-cursor {
+    display: inline-block; width: 8px; height: 16px; margin-left: 2px;
+    background: var(--phosphor); vertical-align: -3px;
+    animation: xmitBlink 1s steps(1) infinite;
+  }
+  @keyframes xmitBlink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+  .xmit-sub { font-size: 12px; color: var(--text-lo); line-height: 1.6; }
+
+  .xmit-body { position: relative; z-index: 2; flex: 1; overflow-y: auto; padding: 18px 20px 20px; }
+
+  .xmit-links {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 18px;
+  }
+  .xmit-link {
+    position: relative; display: flex; align-items: center; gap: 10px;
+    padding: 11px 12px; border-radius: 8px; text-decoration: none; color: inherit;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--line);
+    backdrop-filter: blur(8px);
+    overflow: hidden;
+    transition: border-color 0.2s var(--ease), background 0.2s var(--ease), transform 0.2s var(--ease);
+  }
+  .xmit-link::before {
+    content: ''; position: absolute; inset: 0; opacity: 0;
+    background: linear-gradient(120deg, transparent 30%, rgba(124,255,178,0.08) 50%, transparent 70%);
+    transition: opacity 0.2s;
+  }
+  .xmit-link:hover {
+    border-color: var(--phosphor-dim); background: rgba(124,255,178,0.05);
+    transform: translateY(-1px);
+  }
+  .xmit-link:hover::before { opacity: 1; }
+  .xmit-link:active { transform: translateY(0px) scale(0.98); }
+  .xmit-link-icon {
+    width: 30px; height: 30px; border-radius: 7px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; font-size: 14px;
+    background: var(--panel-raised); border: 1px solid var(--line);
+  }
+  .xmit-link-body { min-width: 0; }
+  .xmit-link-label {
+    font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--text-faint); margin-bottom: 2px;
+  }
+  .xmit-link-value {
+    font-size: 12px; color: var(--text-hi); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .xmit-link.full { grid-column: 1 / -1; }
+
+  .xmit-divider {
+    display: flex; align-items: center; gap: 10px; margin: 4px 0 16px;
+    font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--text-faint);
+  }
+  .xmit-divider::before, .xmit-divider::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+
+  /* Form */
+  .xmit-form { display: flex; flex-direction: column; gap: 18px; position: relative; }
+  .xmit-field { position: relative; }
+  .xmit-field input, .xmit-field textarea {
+    width: 100%; background: rgba(255,255,255,0.025);
+    border: 1px solid var(--line); border-radius: 7px;
+    padding: 16px 12px 8px; font-family: 'Inter', sans-serif; font-size: 13px;
+    color: var(--text-hi); outline: none; resize: none;
+    transition: border-color 0.2s var(--ease), background 0.2s var(--ease), box-shadow 0.2s var(--ease);
+  }
+  .xmit-field textarea { min-height: 70px; line-height: 1.5; font-family: 'Inter', sans-serif; }
+  .xmit-field input::placeholder, .xmit-field textarea::placeholder { color: transparent; }
+  .xmit-field label {
+    position: absolute; left: 12px; top: 14px;
+    font-size: 13px; color: var(--text-faint); pointer-events: none;
+    transform-origin: left top;
+    transition: transform 0.18s var(--ease), color 0.18s var(--ease), top 0.18s var(--ease);
+  }
+  .xmit-field input:focus, .xmit-field textarea:focus {
+    border-color: var(--phosphor-dim);
+    background: rgba(124,255,178,0.03);
+    box-shadow: 0 0 0 3px rgba(124,255,178,0.06);
+  }
+  .xmit-field input:focus ~ label,
+  .xmit-field input:not(:placeholder-shown) ~ label,
+  .xmit-field textarea:focus ~ label,
+  .xmit-field textarea:not(:placeholder-shown) ~ label {
+    top: 4px; transform: scale(0.74); color: var(--phosphor-dim);
+  }
+  .xmit-field-underline {
+    position: absolute; left: 0; bottom: 0; height: 1px; width: 0;
+    background: var(--phosphor); transition: width 0.25s var(--ease);
+  }
+  .xmit-field input:focus ~ .xmit-field-underline,
+  .xmit-field textarea:focus ~ .xmit-field-underline { width: 100%; }
+
+  .xmit-field-meta {
+    display: flex; justify-content: space-between; margin-top: 5px;
+    font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.06em;
+    color: var(--text-faint); padding: 0 2px;
+  }
+  .xmit-field-meta .err { color: var(--error); opacity: 0; transition: opacity 0.15s; }
+  .xmit-field.invalid .xmit-field-meta .err { opacity: 1; }
+  .xmit-field.invalid input, .xmit-field.invalid textarea { border-color: var(--error); }
+
+  .xmit-submit {
+    position: relative; margin-top: 4px;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 13px 20px; border-radius: 8px; border: 1px solid var(--phosphor-dim);
+    background: rgba(124,255,178,0.07); color: var(--phosphor);
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em;
+    text-transform: uppercase; cursor: pointer; overflow: hidden;
+    transition: background 0.2s var(--ease), border-color 0.2s var(--ease), transform 0.12s var(--ease);
+  }
+  .xmit-submit:hover { background: rgba(124,255,178,0.13); border-color: var(--phosphor); }
+  .xmit-submit:active { transform: scale(0.98); }
+  .xmit-submit:disabled { opacity: 0.55; cursor: default; }
+  .xmit-submit .submit-label { display: flex; align-items: center; gap: 8px; transition: opacity 0.15s, transform 0.15s; }
+  .xmit-submit.sending .submit-label { opacity: 0; transform: translateY(4px); }
+  .xmit-submit-spinner {
+    position: absolute; width: 15px; height: 15px; border-radius: 50%;
+    border: 2px solid rgba(124,255,178,0.25); border-top-color: var(--phosphor);
+    opacity: 0; transform: scale(0.7); transition: opacity 0.15s;
+  }
+  .xmit-submit.sending .xmit-submit-spinner { opacity: 1; animation: xmitSpin 0.7s linear infinite; }
+  @keyframes xmitSpin { to { transform: rotate(360deg) scale(0.7); } }
+  .xmit-submit-bar {
+    position: absolute; left: 0; bottom: 0; height: 2px; width: 0; background: var(--phosphor);
+  }
+  .xmit-submit.sending .xmit-submit-bar { width: 100%; transition: width 1.1s linear; }
+
+  /* Success state */
+  .xmit-success {
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+    gap: 14px; padding: 30px 10px 10px;
+    opacity: 0; transform: translateY(8px) scale(0.98);
+    animation: xmitSuccessIn 0.45s var(--ease) forwards;
+  }
+  @keyframes xmitSuccessIn { to { opacity: 1; transform: translateY(0) scale(1); } }
+  .xmit-success-ring {
+    position: relative; width: 60px; height: 60px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid var(--phosphor-dim); background: rgba(124,255,178,0.06);
+  }
+  .xmit-success-ring::after {
+    content: ''; position: absolute; inset: -6px; border-radius: 50%;
+    border: 1px solid rgba(124,255,178,0.3);
+    animation: xmitRing 1.6s ease-out infinite;
+  }
+  @keyframes xmitRing { 0% { transform: scale(0.9); opacity: 0.9; } 100% { transform: scale(1.5); opacity: 0; } }
+  .xmit-success-check { font-size: 24px; color: var(--phosphor); }
+  .xmit-success-title { font-family: 'JetBrains Mono', monospace; font-size: 14px; letter-spacing: 0.06em; color: var(--text-hi); }
+  .xmit-success-desc { font-size: 12px; color: var(--text-lo); max-width: 260px; line-height: 1.6; }
+  .xmit-success-log {
+    width: 100%; max-width: 280px; text-align: left; margin-top: 6px;
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--text-faint);
+    background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px;
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .xmit-success-log span { color: var(--phosphor-dim); }
+  .xmit-success-reset {
+    margin-top: 8px; font-family: 'JetBrains Mono', monospace; font-size: 10px;
+    letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-lo);
+    background: none; border: 1px solid var(--line); border-radius: 6px;
+    padding: 8px 14px; cursor: pointer; transition: border-color 0.15s, color 0.15s;
+  }
+  .xmit-success-reset:hover { border-color: var(--phosphor-dim); color: var(--phosphor); }
+
+  /* AI Assistant — message bubbles (shared by floating assistant) */
+  .ai-messages { display: flex; flex-direction: column; gap: 10px; padding: 14px; }
+  .ai-msg { display: flex; gap: 10px; opacity: 0; transform: translateY(6px); animation: aiMsgIn 0.3s var(--ease) forwards; }
+  @keyframes aiMsgIn { to { opacity: 1; transform: translateY(0); } }
+  .ai-msg.user { flex-direction: row-reverse; }
+  .ai-avatar { width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 13px; }
+  .ai-avatar.bot { background: linear-gradient(135deg, var(--signal-dim), var(--signal)); }
+  .ai-avatar.user { background: var(--panel-raised); border: 1px solid var(--line); }
+  .ai-bubble {
+    max-width: 78%; padding: 10px 12px; border-radius: 8px;
+    font-size: 12px; line-height: 1.6; color: var(--text-hi);
+  }
+  .ai-bubble.bot { background: var(--panel-sunken); border: 1px solid var(--line); border-top-left-radius: 2px; }
+  .ai-bubble.user { background: rgba(91,140,255,0.15); border: 1px solid rgba(91,140,255,0.25); border-top-right-radius: 2px; }
+  .ai-input-row { display: flex; gap: 8px; padding: 10px 14px; border-top: 1px solid var(--line); background: var(--panel-raised); flex-shrink: 0; }
+  .ai-input {
+    flex: 1; background: var(--panel-sunken); border: 1px solid var(--line);
+    border-radius: 6px; padding: 8px 12px; font-size: 12px; color: var(--text-hi);
+    font-family: 'Inter', sans-serif; outline: none;
+    transition: border-color 0.15s;
+  }
+  .ai-input:focus { border-color: var(--signal); }
+  .ai-send {
+    background: var(--signal); border: none; border-radius: 6px;
+    width: 32px; height: 32px; cursor: pointer; color: white;
+    display: flex; align-items: center; justify-content: center; font-size: 14px;
+    transition: background 0.15s, transform 0.1s;
+    align-self: flex-end; flex-shrink: 0;
+  }
+  .ai-send:hover { background: #7aa8ff; }
+  .ai-send:active { transform: scale(0.92); }
+  .ai-send:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  /* Typing indicator — three breathing dots */
+  .ai-typing-dots { display: inline-flex; align-items: center; gap: 3px; padding: 2px 0; }
+  .ai-typing-dots span {
+    width: 5px; height: 5px; border-radius: 50%; background: var(--text-lo);
+    animation: typingBounce 1.1s ease-in-out infinite;
+  }
+  .ai-typing-dots span:nth-child(2) { animation-delay: 0.15s; }
+  .ai-typing-dots span:nth-child(3) { animation-delay: 0.3s; }
+  @keyframes typingBounce {
+    0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+    30% { transform: translateY(-3px); opacity: 1; }
+  }
+
+  /* ─── FLOATING ASSISTANT ──────────────────────────────────────────── */
+  #assistant-root { position: fixed; z-index: 900; right: 22px; bottom: 78px; }
+
+  .assist-fab {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--signal-dim), var(--signal));
+    border: 1px solid rgba(255,255,255,0.15);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; cursor: pointer; color: white;
+    box-shadow: 0 10px 30px rgba(91,140,255,0.35), 0 4px 12px rgba(0,0,0,0.4);
+    transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+    position: relative;
+    appearance: none; /* button reset — was a styled <div>, now a real <button> */
+  }
+  .assist-fab:hover { transform: scale(1.07); box-shadow: 0 14px 38px rgba(91,140,255,0.45), 0 6px 16px rgba(0,0,0,0.5); }
+  .assist-fab:active { transform: scale(0.94); }
+  .assist-fab:focus-visible { box-shadow: var(--focus-ring); }
+  .assist-fab::after {
+    content: ''; position: absolute; inset: -4px; border-radius: 50%;
+    border: 1.5px solid rgba(91,140,255,0.35);
+    animation: assistRing 2.6s ease-out infinite;
+  }
+  @keyframes assistRing { 0% { transform: scale(0.9); opacity: 0.8; } 100% { transform: scale(1.35); opacity: 0; } }
+  .assist-fab .icon-chat { transition: opacity 0.15s, transform 0.15s; }
+  .assist-fab .icon-close { position: absolute; opacity: 0; transform: scale(0.6) rotate(-45deg); transition: opacity 0.15s, transform 0.15s; }
+  #assistant-root.open .assist-fab .icon-chat { opacity: 0; transform: scale(0.6) rotate(45deg); }
+  #assistant-root.open .assist-fab .icon-close { opacity: 1; transform: scale(1) rotate(0deg); }
+  .assist-fab-badge {
+    position: absolute; top: -2px; right: -2px;
+    width: 14px; height: 14px; border-radius: 50%;
+    background: var(--phosphor); border: 2px solid var(--void);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 7px; color: var(--void); font-weight: 700;
+    transition: opacity 0.15s, transform 0.15s;
+  }
+  #assistant-root.open .assist-fab-badge { opacity: 0; transform: scale(0); }
+
+  .assist-panel {
+    position: absolute; bottom: 70px; right: 0;
+    width: 360px; height: 480px;
+    background: var(--panel);
+    border: 1px solid var(--line-strong);
+    border-radius: 14px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.55), 0 0 0 1px rgba(0,0,0,0.3), 0 0 40px rgba(91,140,255,0.06);
+    display: flex; flex-direction: column;
+    overflow: hidden;
+    opacity: 0; transform: scale(0.92) translateY(16px);
+    transform-origin: bottom right;
+    pointer-events: none;
+    transition: opacity 0.24s var(--ease), transform 0.28s var(--ease);
+  }
+  #assistant-root.open .assist-panel { opacity: 1; transform: scale(1) translateY(0); pointer-events: all; }
+
+  .assist-header {
+    display: flex; align-items: center; gap: 10px;
+    padding: 13px 14px; border-bottom: 1px solid var(--line);
+    background: var(--panel-raised); flex-shrink: 0;
+  }
+  .assist-header-avatar {
+    width: 30px; height: 30px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--signal-dim), var(--signal));
+    display: flex; align-items: center; justify-content: center; font-size: 14px;
+    flex-shrink: 0;
+  }
+  .assist-header-info { flex: 1; min-width: 0; }
+  .assist-header-name { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; color: var(--text-hi); letter-spacing: 0.03em; }
+  .assist-header-status { display: flex; align-items: center; gap: 5px; font-size: 9px; color: var(--phosphor-dim); font-family: 'JetBrains Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; margin-top: 1px; }
+  .assist-header-status .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--phosphor); }
+  .assist-header-close {
+    width: 24px; height: 24px; border-radius: 6px; display: flex; align-items: center; justify-content: center;
+    color: var(--text-faint); cursor: pointer; font-size: 13px; transition: background 0.15s, color 0.15s;
+    flex-shrink: 0;
+    background: none; border: none; appearance: none; /* button reset */
+  }
+  .assist-header-close:hover { background: var(--panel-sunken); color: var(--text-hi); }
+  .assist-header-close:focus-visible { box-shadow: var(--focus-ring); }
+
+  .assist-body { flex: 1; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--panel-raised) transparent; }
+
+  /* Suggested prompt chips */
+  .assist-suggestions { display: flex; flex-direction: column; gap: 6px; padding: 4px 14px 14px; }
+  .assist-suggestions-label {
+    font-family: 'JetBrains Mono', monospace; font-size: 8.5px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--text-faint); margin: 6px 0 4px 2px;
+  }
+  .assist-chip {
+    display: flex; align-items: center; gap: 8px;
+    text-align: left; background: var(--panel-sunken); border: 1px solid var(--line);
+    border-radius: 7px; padding: 9px 11px; cursor: pointer;
+    font-size: 11.5px; color: var(--text-lo);
+    transition: border-color 0.15s var(--ease), background 0.15s var(--ease), transform 0.15s var(--ease), color 0.15s;
+    opacity: 0; transform: translateY(6px);
+    animation: aiMsgIn 0.35s var(--ease) forwards;
+  }
+  .assist-chip:hover { border-color: var(--signal-dim); background: rgba(91,140,255,0.06); color: var(--text-hi); transform: translateX(2px); }
+  .assist-chip .ci { color: var(--signal); flex-shrink: 0; font-size: 12px; }
+
+  .assist-footer { flex-shrink: 0; }
+
+  /* mobile-friendly shrink */
+  @media (max-width: 480px) {
+    .assist-panel { width: calc(100vw - 32px); right: -6px; }
+    #assistant-root { right: 16px; }
+  }
+
+  /* ─── RESUME — ELEGANT MINIMAL PREVIEW ───────────────────────────────── */
+  /* Fraunces is loaded up-front in <head> alongside the other fonts — no duplicate @import here. */
+
+  .rsm { --rsm-ink: #eef0f2; --rsm-sub: #a8adb6; --rsm-faint: #6b7078; --rsm-rule: rgba(255,255,255,0.09); }
+  .rsm-page { padding: 0 0 26px; }
+
+  .rsm-hero {
+    padding: 30px 30px 22px;
+    background: linear-gradient(160deg, rgba(124,255,178,0.05), transparent 65%);
+    border-bottom: 1px solid var(--rsm-rule);
+  }
+  .rsm-name { font-family: 'Fraunces', serif; font-size: 27px; font-weight: 500; color: var(--rsm-ink); letter-spacing: -0.01em; line-height: 1.15; }
+  .rsm-role { font-family: 'Inter', sans-serif; font-size: 12.5px; color: var(--phosphor-dim); margin-top: 6px; letter-spacing: 0.01em; }
+  .rsm-contact { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 12px; }
+  .rsm-contact a, .rsm-contact span {
+    font-family: 'JetBrains Mono', monospace; font-size: 9.5px; letter-spacing: 0.04em;
+    color: var(--rsm-faint); text-decoration: none;
+  }
+  .rsm-contact a:hover { color: var(--phosphor); }
+  .rsm-contact .sep { color: var(--rsm-rule); }
+
+  .rsm-download-bar {
+    display: flex; align-items: center; gap: 10px; margin-top: 18px;
+  }
+  .rsm-download-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--void); background: var(--phosphor);
+    padding: 9px 16px; border-radius: 5px; cursor: pointer; border: none;
+    transition: background 0.15s var(--ease), transform 0.12s var(--ease), box-shadow 0.2s var(--ease);
+    box-shadow: 0 4px 14px rgba(124,255,178,0.18);
+  }
+  .rsm-download-btn:hover { background: #93ffc2; box-shadow: 0 6px 20px rgba(124,255,178,0.28); transform: translateY(-1px); }
+  .rsm-download-btn:active { transform: translateY(0) scale(0.98); }
+  .rsm-download-btn .dl-icon { transition: transform 0.2s var(--ease); }
+  .rsm-download-btn:hover .dl-icon { transform: translateY(1px); }
+  .rsm-download-note { font-family: 'JetBrains Mono', monospace; font-size: 8.5px; color: var(--rsm-faint); letter-spacing: 0.05em; }
+
+  .rsm-body { padding: 26px 30px 6px; display: flex; flex-direction: column; gap: 28px; }
+
+  .rsm-h { display: flex; align-items: baseline; gap: 12px; margin-bottom: 12px; }
+  .rsm-h-num { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--phosphor-dim); letter-spacing: 0.1em; }
+  .rsm-h-label { font-family: 'Fraunces', serif; font-size: 15.5px; font-weight: 500; color: var(--rsm-ink); }
+  .rsm-h-rule { flex: 1; height: 1px; background: var(--rsm-rule); }
+
+  .rsm-summary { font-size: 12.5px; line-height: 1.85; color: var(--rsm-sub); max-width: 62ch; }
+
+  /* Skills — minimal label/value rows, no card chrome */
+  .rsm-skills { display: flex; flex-direction: column; }
+  .rsm-skill-row {
+    display: grid; grid-template-columns: 108px 1fr; gap: 16px;
+    padding: 10px 0; border-bottom: 1px solid var(--rsm-rule);
+    align-items: baseline;
+  }
+  .rsm-skill-row:last-child { border-bottom: none; }
+  .rsm-skill-label { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--rsm-faint); }
+  .rsm-skill-value { font-size: 12px; color: var(--rsm-sub); line-height: 1.6; }
+  .rsm-skill-value b { color: var(--rsm-ink); font-weight: 500; }
+
+  /* Timeline — education, unified thin spine */
+  .rsm-timeline { position: relative; padding-left: 22px; }
+  .rsm-timeline::before { content: ''; position: absolute; left: 4px; top: 5px; bottom: 5px; width: 1px; background: var(--rsm-rule); }
+  .rsm-t-item { position: relative; padding-bottom: 18px; }
+  .rsm-t-item:last-child { padding-bottom: 0; }
+  .rsm-t-dot { position: absolute; left: -22px; top: 4px; width: 8px; height: 8px; border-radius: 50%; background: var(--panel); border: 1.5px solid var(--phosphor-dim); }
+  .rsm-t-item.current .rsm-t-dot { background: var(--phosphor); border-color: var(--phosphor); box-shadow: 0 0 0 3px rgba(124,255,178,0.12); }
+  .rsm-t-role { font-size: 12.5px; color: var(--rsm-ink); font-weight: 500; }
+  .rsm-t-org { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; color: var(--phosphor-dim); letter-spacing: 0.04em; margin-top: 2px; }
+  .rsm-t-period { font-family: 'JetBrains Mono', monospace; font-size: 8.5px; color: var(--rsm-faint); letter-spacing: 0.08em; margin-top: 2px; }
+
+  /* Projects — quiet, typographic list */
+  .rsm-proj-item { padding: 12px 0; border-bottom: 1px solid var(--rsm-rule); }
+  .rsm-proj-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .rsm-proj-name { font-size: 12.5px; color: var(--rsm-ink); font-weight: 500; margin-bottom: 4px; }
+  .rsm-proj-name.hero-mark { color: var(--phosphor); }
+  .rsm-proj-name.hero-mark::after { content: ' ★'; font-size: 10px; }
+  .rsm-proj-desc { font-size: 11.5px; line-height: 1.7; color: var(--rsm-sub); }
+
+  /* Achievements — thin numbered rows instead of badge cards */
+  .rsm-ach-row {
+    display: flex; align-items: baseline; gap: 12px;
+    padding: 9px 0; border-bottom: 1px solid var(--rsm-rule);
+  }
+  .rsm-ach-row:last-child { border-bottom: none; }
+  .rsm-ach-idx { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--phosphor-dim); width: 16px; flex-shrink: 0; }
+  .rsm-ach-text { font-size: 12px; color: var(--rsm-sub); line-height: 1.6; }
+  .rsm-ach-text b { color: var(--rsm-ink); font-weight: 500; }
+
+  .rsm-interests { font-size: 11.5px; line-height: 2; color: var(--rsm-sub); }
+  .rsm-interests span { color: var(--rsm-ink); }
+  .rsm-interests .dot { color: var(--phosphor-dim); margin: 0 8px; }
+
+  /* Scrollbar */
+  .win-body::-webkit-scrollbar { width: 6px; }
+  .win-body::-webkit-scrollbar-track { background: transparent; }
+  .win-body::-webkit-scrollbar-thumb { background: var(--panel-raised); border-radius: 3px; }
+
+  /* ─── RESPONSIVE DESIGN ───────────────────────────────────────────────
+     The window-manager metaphor (absolutely-positioned, fixed-pixel-width,
+     draggable/resizable panels) is inherently a desktop pattern. Rather
+     than fight it, small screens get a distinct layout: the icon-grid
+     collapses into a horizontal strip, the dock shrinks and drops labels,
+     and windows are auto-maximized by JS (see isMobileViewport()) so every
+     app is fully readable without horizontal scrolling or micro-dragging. */
+  @media (max-width: 720px) {
+    #icon-grid {
+      position: static;
+      display: flex; flex-direction: row; flex-wrap: wrap;
+      justify-content: center; gap: 4px;
+      padding: 10px 8px 4px; width: 100%;
+    }
+    .desk-icon { width: 64px; padding: 6px 4px; }
+    .desk-icon-img { width: 38px; height: 38px; font-size: 18px; }
+    .desk-icon-label { font-size: 8px; }
+
+    #dock {
+      left: 8px; right: 8px; bottom: 8px; transform: none;
+      width: auto; justify-content: space-between;
+      padding: 8px 10px; gap: 2px; border-radius: 14px;
+      overflow-x: auto; -webkit-overflow-scrolling: touch;
+    }
+    .dock-icon { width: 40px; height: 40px; font-size: 20px; }
+    .dock-label { display: none; } /* no hover state on touch — labels would just sit stuck open */
+    .dock-sep { height: 24px; margin: 0 1px; }
+
+    .taskbar-brand span,
+    .taskbar-clock .clock-date { display: none; } /* keep the taskbar from wrapping on narrow phones */
+    .taskbar-tasks { gap: 2px; }
+    .taskbar-task { max-width: 90px; padding: 3px 7px; }
+
+    /* Windows are forced to maximized state by JS on this breakpoint;
+       these rules make that state fill the usable area cleanly. */
+    .window { min-width: 0; border-radius: 0; }
+    .window.maximized { top: 0 !important; left: 0 !important; }
+    .win-titlebar { height: 44px; padding: 0 10px; } /* taller = easier to tap */
+    .win-btn { width: 16px; height: 16px; }
+    /* Touch has no hover state to reveal the glyph on, and the dot is
+       larger here — so the icon must be visible by default and scaled up
+       to match, instead of relying on :hover/:focus-within (desktop-only). */
+    .win-btn svg { opacity: 0.9; width: 9px; height: 9px; }
+  }
+
+  @media (max-width: 420px) {
+    .desk-icon { width: 56px; }
+    .dock-icon { width: 36px; height: 36px; font-size: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#windows-container">Skip to main content</a>
+<h1 class="sr-only">Shreyash Srivastava — Security Researcher &amp; Full-Stack Developer Portfolio</h1>
+
+<!-- ─── BOOT SCREEN ─────────────────────────────────────────────────────── -->
+<div id="boot" role="status" aria-live="polite" aria-label="System booting">
+  <div class="boot-grid" aria-hidden="true"></div>
+  <div class="boot-scanlines" aria-hidden="true"></div>
+  <div class="boot-vignette" aria-hidden="true"></div>
+  <div class="boot-content">
+    <div class="boot-identity">
+      <div class="status-dot pulse" aria-hidden="true"></div>
+      SYSTEM<span style="color:var(--phosphor)">://</span>SHREYASH
+    </div>
+    <div class="boot-stages" id="boot-stages"></div>
+    <div class="boot-access" id="boot-access">▸ ACCESS GRANTED</div>
+  </div>
+  <div class="boot-corners" aria-hidden="true">
+    <div class="corner tl"></div>
+    <div class="corner tr"></div>
+    <div class="corner bl"></div>
+    <div class="corner br"></div>
+  </div>
+</div>
+
+<!-- ─── DESKTOP ─────────────────────────────────────────────────────────── -->
+<div id="desktop" role="application" aria-label="Shreyash's interactive portfolio desktop">
+  <!-- Wallpaper (decorative) -->
+  <div id="wallpaper" aria-hidden="true">
+    <canvas id="aurora-canvas"></canvas>
+    <div class="wp-grid"></div>
+    <div class="wp-scanlines"></div>
+    <div class="wp-vignette"></div>
+  </div>
+
+  <!-- Taskbar -->
+  <header id="taskbar">
+    <button type="button" class="taskbar-brand" onclick="toggleAllWindows()" aria-label="Show desktop (minimize all windows)">
+      <div class="status-dot pulse" aria-hidden="true"></div>
+      SYSTEM<span style="color:var(--phosphor)">://</span>SHREYASH
+    </button>
+    <div class="taskbar-sep" aria-hidden="true"></div>
+    <nav class="taskbar-tasks" id="taskbar-tasks" aria-label="Open windows"></nav>
+    <div class="taskbar-sep" aria-hidden="true"></div>
+    <div class="taskbar-clock" aria-hidden="true">
+      <div class="clock-time" id="clock-time">00:00:00</div>
+      <div class="clock-date" id="clock-date">MON 01 JAN</div>
+    </div>
+  </header>
+
+  <!-- Desktop area -->
+  <div id="desktop-area">
+    <!-- Desktop icons: rendered from the single APPS registry via renderAppLaunchers() -->
+    <nav id="icon-grid" aria-label="Desktop applications"></nav>
+
+    <!-- Permanent looping terminal readout — decorative but with real,
+         copyable content (see boot-log lines populated by JS). aria-live
+         is "off" deliberately: announcing every typed character would be
+         unusably noisy for screen readers, so a static summary via
+         aria-label stands in for the animated visual instead. -->
+    <div id="terminal-widget" aria-label="System status readout: Initializing, Loading Projects, Ready">
+      <div class="tw-head">
+        <div class="tw-title"><div class="status-dot pulse" aria-hidden="true"></div>SYSTEM.LOG</div>
+        <button type="button" class="tw-copy-btn" id="tw-copy-btn" title="Copy log" aria-label="Copy system log to clipboard">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+        </button>
+      </div>
+      <div class="tw-body" id="tw-body" aria-hidden="true"></div>
+    </div>
+
+    <!-- Windows -->
+    <main id="windows-container" aria-label="Open application windows" tabindex="-1"></main>
+    <div id="snap-overlay" aria-hidden="true"></div>
+
+    <!-- Dock: rendered from the single APPS registry via renderAppLaunchers() -->
+    <nav id="dock" aria-label="Application dock"></nav>
+
+    <!-- ─── FLOATING AI ASSISTANT ─────────────────────────────────────── -->
+    <div id="assistant-root">
+      <div class="assist-panel" id="assist-panel" role="dialog" aria-label="AI Assistant chat" aria-hidden="true">
+        <div class="assist-header">
+          <div class="assist-header-avatar" aria-hidden="true">🤖</div>
+          <div class="assist-header-info">
+            <div class="assist-header-name">SHREYASH_AI</div>
+            <div class="assist-header-status"><div class="dot" aria-hidden="true"></div>Online</div>
+          </div>
+          <button type="button" class="assist-header-close" onclick="Assistant.toggle()" aria-label="Close AI assistant">✕</button>
+        </div>
+        <div class="assist-body" id="assist-body" role="log" aria-live="polite" aria-relevant="additions"></div>
+        <div class="assist-footer">
+          <div class="ai-input-row">
+            <label class="sr-only" for="assist-input">Ask the AI assistant about Shreyash</label>
+            <input class="ai-input" id="assist-input" type="text" placeholder="Ask about Shreyash..." autocomplete="off" />
+            <button type="button" class="ai-send" id="assist-send" onclick="Assistant.send()" aria-label="Send message">➤</button>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="assist-fab" id="assist-fab" onclick="Assistant.toggle()" aria-label="Open AI assistant" aria-expanded="false" aria-controls="assist-panel">
+        <span class="icon-chat" aria-hidden="true">🤖</span>
+        <span class="icon-close" aria-hidden="true">✕</span>
+        <div class="assist-fab-badge" id="assist-badge" aria-hidden="true">1</div>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ─── SHARED CAPABILITY FLAGS ─────────────────────────────────────────────
+// Declared once, used everywhere motion/pointer behavior needs to branch.
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hasFinePointer = window.matchMedia('(pointer: fine)').matches;
+
+// Windows use fixed pixel widths designed for desktop; below this breakpoint
+// they auto-maximize so the "OS" metaphor stays usable on a phone instead
+// of overflowing the viewport or requiring horizontal scrolling.
+function isMobileViewport() {
+  return window.innerWidth <= 720;
+}
+
+// ─── AURORA WALLPAPER ────────────────────────────────────────────────────
+// Performance notes:
+//  - Skipped entirely for prefers-reduced-motion (a static gradient in CSS
+//    already provides the ambient glow via .wp-vignette / .wp-grid).
+//  - DPR-aware sizing so it's crisp on retina without over-rendering.
+//  - Capped to ~30fps (aurora drifts slowly; 60fps is wasted GPU work).
+//  - Paused via the Page Visibility API when the tab isn't visible.
+//  - Resize is debounced instead of firing a full re-render per pixel.
+if (!prefersReducedMotion) {
+  const canvas = document.getElementById('aurora-canvas');
+  const ctx = canvas.getContext('2d', { alpha: true });
+  let W, H, t = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+  let rafId = null;
+  const FRAME_INTERVAL = 1000 / 30;
+  let lastFrameTime = 0;
+
+  const orbs = [
+    { x: 0.15, y: 0.35, r: 0.45, c: [124, 255, 178], s: 0.00015 },
+    { x: 0.75, y: 0.25, r: 0.40, c: [91, 140, 255], s: 0.00018 },
+    { x: 0.5,  y: 0.7,  r: 0.35, c: [124, 255, 178], s: 0.00012 },
+  ];
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = canvas.width = canvas.offsetWidth * dpr;
+    H = canvas.height = canvas.offsetHeight * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function drawAurora(now) {
+    rafId = requestAnimationFrame(drawAurora);
+    if (now - lastFrameTime < FRAME_INTERVAL) return;
+    lastFrameTime = now;
+
+    const cw = canvas.offsetWidth, ch = canvas.offsetHeight;
+    ctx.clearRect(0, 0, cw, ch);
+    orbs.forEach(o => {
+      const cx = (o.x + Math.sin(t * o.s * 0.7 + 1) * 0.12) * cw;
+      const cy = (o.y + Math.cos(t * o.s + 2) * 0.1) * ch;
+      const r = o.r * Math.min(cw, ch);
+      const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
+      g.addColorStop(0, `rgba(${o.c[0]},${o.c[1]},${o.c[2]},0.06)`);
+      g.addColorStop(0.5, `rgba(${o.c[0]},${o.c[1]},${o.c[2]},0.025)`);
+      g.addColorStop(1, `rgba(${o.c[0]},${o.c[1]},${o.c[2]},0)`);
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, r * 1.6, r, 0, 0, Math.PI * 2);
+      ctx.fillStyle = g; ctx.fill();
+    });
+    t++;
+  }
+
+  let resizeTimer;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(resize, 150);
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = null;
+    } else if (!rafId) {
+      rafId = requestAnimationFrame(drawAurora);
+    }
+  });
+
+  resize();
+  rafId = requestAnimationFrame(drawAurora);
+} else {
+  // Reduced motion: hide the canvas, keep the static gradient layers only.
+  const canvas = document.getElementById('aurora-canvas');
+  if (canvas) canvas.style.display = 'none';
+}
+
+// ─── CLOCK ───────────────────────────────────────────────────────────────
+function updateClock() {
+  const now = new Date();
+  const h = String(now.getHours()).padStart(2,'0');
+  const m = String(now.getMinutes()).padStart(2,'0');
+  const s = String(now.getSeconds()).padStart(2,'0');
+  const days = ['SUN','MON','TUE','WED','THU','FRI','SAT'];
+  const months = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+  document.getElementById('clock-time').textContent = `${h}:${m}:${s}`;
+  document.getElementById('clock-date').textContent = `${days[now.getDay()]} ${String(now.getDate()).padStart(2,'0')} ${months[now.getMonth()]}`;
+}
+setInterval(updateClock, 1000); updateClock();
+
+// ─── BOOT SEQUENCE ───────────────────────────────────────────────────────
+const bootStages = [
+  'Initializing kernel...',
+  'Loading frontend stack...',
+  'Loading cybersecurity modules...',
+  'Loading AI systems...',
+  'Mounting portfolio...',
+];
+
+function runBoot() {
+  const container = document.getElementById('boot-stages');
+  const access = document.getElementById('boot-access');
+  
+  bootStages.forEach((label, i) => {
+    const el = document.createElement('div');
+    el.className = 'boot-line';
+    el.innerHTML = `
+      <div class="boot-line-label">${label}<span>[ ${i < 4 ? '—' : '—'} ]</span></div>
+      <div class="boot-line-track"><div class="boot-line-fill"></div></div>
+    `;
+    container.appendChild(el);
+  });
+
+  const lines = container.querySelectorAll('.boot-line');
+  let i = 0;
+  function next() {
+    if (i > 0) lines[i - 1].classList.remove('active'), lines[i - 1].classList.add('complete');
+    if (i < lines.length) {
+      lines[i].classList.add('visible', 'active');
+      i++; setTimeout(next, 310);
+    } else {
+      setTimeout(() => {
+        access.classList.add('show');
+        setTimeout(() => {
+          document.getElementById('boot').classList.add('fade-out');
+          document.getElementById('desktop').classList.add('visible');
+          setTimeout(() => document.getElementById('boot').classList.add('gone'), 500);
+        }, 380);
+      }, 100);
+    }
+  }
+  setTimeout(next, 80);
+}
+runBoot();
+
+// ─── APP REGISTRY ──────────────────────────────────────────────────────
+// Single source of truth for every launchable app. Both the desktop
+// icon-grid and the dock are generated from this array, so icon art,
+// labels, and click behavior never have to be hand-duplicated again.
+const APPS = [
+  { id: 'about',    label: 'About',        icon: '👤', gradient: ['#1a2d2a', '#245040'], action: "openWindow('about')" },
+  { id: 'projects', label: 'Projects',     icon: '📁', gradient: ['#1e3a2f', '#2d5a3d'], action: "openWindow('projects')" },
+  { id: 'journey',  label: 'Journey',      icon: '🗺️', gradient: ['#1a2040', '#2a3560'], action: "openWindow('journey')" },
+  { id: 'skills',   label: 'Skills',       icon: '⚡', gradient: ['#2a1a3a', '#402a55'], action: "openWindow('skills')" },
+  { id: 'resume',   label: 'Resume',       icon: '📄', gradient: ['#1e1a30', '#302a4a'], action: "openWindow('resume')", dockSepBefore: true },
+  { id: 'terminal', label: 'Terminal',     icon: '⬛', gradient: ['#0d1a0d', '#1a2e1a'], action: "openWindow('terminal')" },
+  { id: 'ai',       label: 'AI Assistant', icon: '🤖', gradient: ['#1a1e35', '#252a4a'], action: 'Assistant.toggle()', noDot: true },
+  { id: 'contact',  label: 'Contact',      icon: '📡', gradient: ['#301a1a', '#4a2626'], action: "openWindow('contact')" },
+];
+
+function renderAppLaunchers() {
+  const iconGrid = document.getElementById('icon-grid');
+  const dock = document.getElementById('dock');
+
+  iconGrid.innerHTML = APPS.map(app => `
+    <button type="button" class="desk-icon" data-app="${app.id}" onclick="${app.action}" aria-label="Open ${app.label}">
+      <div class="desk-icon-img" style="background:linear-gradient(135deg,${app.gradient[0]},${app.gradient[1]})" aria-hidden="true">${app.icon}</div>
+      <div class="desk-icon-label">${app.label}</div>
+    </button>
+  `).join('');
+
+  dock.innerHTML = APPS.map(app => `
+    ${app.dockSepBefore ? '<div class="dock-sep" aria-hidden="true"></div>' : ''}
+    <button type="button" class="dock-item" data-app="${app.id}" onclick="${app.action}" aria-label="Open ${app.label}">
+      <div class="dock-label" aria-hidden="true">${app.label}</div>
+      <div class="dock-icon" style="background:linear-gradient(135deg,${app.gradient[0]},${app.gradient[1]})" aria-hidden="true">${app.icon}</div>
+      ${app.noDot ? '' : `<div class="dock-dot" id="dot-${app.id}"></div>`}
+    </button>
+  `).join('');
+}
+renderAppLaunchers();
+
+// ─── TERMINAL WIDGET (looping boot-log readout) ─────────────────────────
+// Self-contained typing engine: types each line char-by-char with a
+// blinking caret, pauses on the finished line, moves to the next, and
+// after the last line loops back to the start. Runs indefinitely — this
+// is a decorative desktop widget, not a one-shot boot screen (that's the
+// separate #boot-stages sequence above, which does run once).
+const TERMINAL_LINES = ['Initializing...', 'Loading Projects...', 'Ready.'];
+
+function initTerminalWidget() {
+  const body = document.getElementById('tw-body');
+  if (!body) return;
+
+  // Guards against a stale async loop writing into the DOM after the
+  // widget's content has been reset/regenerated — increment this any time
+  // a new run starts, and have in-flight timeouts check it before acting.
+  let generation = 0;
+
+  function renderStatic() {
+    // prefers-reduced-motion: show the end state once, no animation, no loop.
+    body.innerHTML = TERMINAL_LINES
+      .map(line => `<div class="tw-line tw-done">&gt; ${line}</div>`)
+      .join('');
+  }
+
+  async function typeLine(el, text, gen) {
+    el.innerHTML = '&gt; <span class="tw-typed"></span><span class="tw-caret">▊</span>';
+    const typed = el.querySelector('.tw-typed');
+    for (let i = 0; i < text.length; i++) {
+      if (gen !== generation) return; // superseded — abandon this run
+      typed.textContent += text[i];
+      // Small randomized delay per character for a natural, non-metronomic
+      // typing feel rather than a robotic fixed interval.
+      await sleep(18 + Math.random() * 34);
+    }
+  }
+
+  function sleep(ms) {
+    return new Promise(resolve => setTimeout(resolve, ms));
+  }
+
+  async function runLoop(gen) {
+    while (gen === generation) {
+      body.innerHTML = '';
+      for (const line of TERMINAL_LINES) {
+        if (gen !== generation) return;
+        const lineEl = document.createElement('div');
+        lineEl.className = 'tw-line';
+        body.appendChild(lineEl);
+        await typeLine(lineEl, line, gen);
+        if (gen !== generation) return;
+        lineEl.classList.add('tw-done');
+        lineEl.innerHTML = `&gt; ${line}`; // drop the caret once a line is finished
+        await sleep(380);
+      }
+      if (gen !== generation) return;
+      await sleep(2600); // hold on "Ready." before clearing and restarting
+    }
+  }
+
+  if (prefersReducedMotion) {
+    renderStatic();
+    return;
+  }
+  generation++;
+  runLoop(generation);
+}
+initTerminalWidget();
+
+// Copies the widget's current log lines as plain text — independent of
+// whatever's mid-type when clicked, since it copies the source list, not
+// the (possibly partially-typed) DOM state.
+async function copyTerminalLog() {
+  const btn = document.getElementById('tw-copy-btn');
+  if (!btn) return;
+  const text = TERMINAL_LINES.map(l => `> ${l}`).join('\n');
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch (err) {
+    console.error('Copy failed:', err);
+    btn.title = 'Copy failed — try selecting manually';
+    return;
+  }
+  const original = btn.innerHTML;
+  btn.classList.add('copied');
+  btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>';
+  btn.title = 'Copied!';
+  setTimeout(() => {
+    btn.classList.remove('copied');
+    btn.innerHTML = original;
+    btn.title = 'Copy log';
+  }, 1500);
+}
+document.getElementById('tw-copy-btn')?.addEventListener('click', copyTerminalLog);
+
+// ─── DOCK MAGNIFICATION ──────────────────────────────────────────────────
+// Purely decorative pointer effect — skipped for touch/coarse pointers
+// (no hover concept there) and for prefers-reduced-motion users.
+if (hasFinePointer && !prefersReducedMotion) {
+  const dockEl = document.getElementById('dock');
+  dockEl.addEventListener('mousemove', e => {
+    dockEl.querySelectorAll('.dock-item').forEach(item => {
+      const icon = item.querySelector('.dock-icon');
+      const rect = item.getBoundingClientRect();
+      const center = rect.left + rect.width / 2;
+      const dist = Math.abs(e.clientX - center);
+      const maxDist = 80;
+      const scale = dist < maxDist ? 1 + (1 - dist / maxDist) * 0.5 : 1;
+      icon.style.transform = `scale(${scale})`;
+      item.style.marginBottom = dist < maxDist ? `${(1 - dist / maxDist) * 12}px` : '0';
+    });
+  });
+  dockEl.addEventListener('mouseleave', () => {
+    dockEl.querySelectorAll('.dock-icon').forEach(icon => { icon.style.transform = 'scale(1)'; });
+    dockEl.querySelectorAll('.dock-item').forEach(item => { item.style.marginBottom = '0'; });
+  });
+}
+
+// ─── WINDOW MANAGER ──────────────────────────────────────────────────────
+const openWindows = {};
+let zTop = 10;
+
+// Traffic-light glyphs as inline SVG (crisp vector strokes instead of
+// font-rendered ×/–/+ characters, which shift baseline/weight across
+// platforms). viewBox is a small fixed unit square so stroke-width scales
+// predictably; actual on-screen size is controlled purely by CSS (.win-btn svg).
+const ICON_CLOSE = `<svg viewBox="0 0 8 8" aria-hidden="true"><path d="M1.5 1.5l5 5M6.5 1.5l-5 5"/></svg>`;
+const ICON_MINIMIZE = `<svg viewBox="0 0 8 8" aria-hidden="true"><path d="M1.5 4h5"/></svg>`;
+const ICON_MAXIMIZE = `<svg viewBox="0 0 8 8" aria-hidden="true"><path d="M1.5 1.5h5v5h-5z"/></svg>`;
+// Shown once a window IS maximized, in place of ICON_MAXIMIZE — two offset
+// rectangles read universally as "restore/shrink" and avoid the button
+// silently lying about what clicking it will do next.
+const ICON_RESTORE = `<svg viewBox="0 0 8 8" aria-hidden="true"><path d="M3 1.5h3.5V5M2.5 3v3.5H6"/></svg>`;
+
+// Keeps a maximize button's icon, title, aria-label and aria-pressed state
+// in sync with the window's actual maximized/restored state. Called from
+// every code path that can flip that state (button click, double-click
+// titlebar, drag-to-unmaximize, keyboard shortcut) so the affordance never
+// goes stale.
+function syncMaximizeButton(id, isMaximized) {
+  const btn = document.querySelector(`#titlebar-${id} .win-btn.maximize`);
+  if (!btn) return;
+  btn.innerHTML = isMaximized ? ICON_RESTORE : ICON_MAXIMIZE;
+  btn.title = isMaximized ? 'Restore' : 'Maximize';
+  btn.setAttribute('aria-label', isMaximized ? 'Restore window' : 'Maximize window');
+  btn.setAttribute('aria-pressed', String(isMaximized));
+}
+
+// ─── PROJECT DATA ────────────────────────────────────────────────────────
+const projectData = {
+  warframe: {
+    hero: true,
+    icon: '🖥️',
+    name: 'WARFRAME OS',
+    tagline: 'A full browser-based desktop operating system — draggable windows, a dock, a taskbar, and a live terminal, built entirely in HTML, CSS and JavaScript.',
+    state: 'active',
+    stack: ['HTML', 'CSS', 'JavaScript', 'Canvas API'],
+    github: '#', demo: 'https://onlyminecraft818-alt.github.io/W/',
+    brief: 'Design and build a desktop-class window manager that runs entirely in the browser — no framework, no build step — and makes a portfolio feel like an operating system instead of a webpage.',
+    problem: 'Portfolio sites are forgettable. Scrolling pages of text don\'t communicate that someone can actually <b>build systems</b>. The problem was proving engineering ability through the interface itself, not just describing it in a paragraph.',
+    approach: 'Started from first principles: a single absolutely-positioned <b>window</b> element with a titlebar, then layered in a reusable window-manager engine — drag, 8-way resize, z-index focus stacking, edge/corner snapping, and open/close animations — all driven by plain DOM APIs so every window shares one engine instead of duplicating logic.',
+    features: [
+      'Draggable, resizable windows with real focus/blur state',
+      'Win11-style edge and corner snapping with live preview overlay',
+      'macOS-style genie open/close animations anchored to the dock icon',
+      'A working in-browser terminal with custom commands',
+      'Animated boot sequence and a canvas-rendered aurora wallpaper',
+      'Fully reusable window registry — new apps require zero engine changes',
+    ],
+    challenges: [
+      { t: 'Z-index focus stacking', d: 'Getting click-to-focus to feel instant while multiple windows overlap required a single incrementing z-index counter rather than reflowing the DOM order.' },
+      { t: 'Snap-drag feel', d: 'Early snapping felt laggy because layout transitions fought the drag handler. Fixed by disabling CSS transitions during active drag and re-enabling them only on release.' },
+      { t: 'Genie-style open animation', d: 'Anchoring the scale/opacity transform-origin to the actual dock icon position (not just the window center) took some geometry math against getBoundingClientRect().' },
+    ],
+    lessons: [
+      'A small, generic engine (drag/resize/focus) beats one-off code per window every time',
+      'CSS transitions and JS-driven dragging conflict unless you explicitly gate them',
+      'Constraints (no framework) forced cleaner architecture than reaching for a library would have',
+    ],
+    gallery: ['🪟','🖱️','⌨️','🧩','🎛️','📐'],
+  },
+  sample: {
+    icon: '🚀', name: 'LANDING PAGE — SAMPLE', state: 'active',
+    tagline: 'A clean, modern landing page built to explore layout, motion and conversion-focused design.',
+    stack: ['HTML', 'CSS', 'JavaScript'], github: '#', demo: 'https://onlyminecraft818-alt.github.io/sample/',
+    brief: 'Design and build a landing page template focused on clarity, hierarchy, and a strong first impression — deployed live via GitHub Pages.',
+    problem: 'Most starter landing pages either look generic or take too long to hand-build from scratch for every new idea.',
+    approach: 'Built a reusable landing page structure — hero, features, call-to-action — styled with a clean visual system so it can be adapted quickly for different projects.',
+    features: [
+      'Responsive hero and feature sections',
+      'Clean typographic hierarchy and spacing system',
+      'Deployed live on GitHub Pages',
+    ],
+    challenges: [
+      { t: 'Layout consistency', d: 'Keeping spacing and alignment consistent across sections without a framework took a deliberate spacing scale rather than ad-hoc margins.' },
+    ],
+    lessons: ['A consistent spacing/type scale does more for polish than any single flashy element'],
+    gallery: ['🚀','📐','✨'],
+  },
+  sample2: {
+    icon: '🧑‍💻', name: 'PORTFOLIO SAMPLE', state: 'active',
+    tagline: 'A standalone portfolio template exploring layout and presentation separate from WARFRAME OS.',
+    stack: ['HTML', 'CSS', 'JavaScript'], github: '#', demo: 'https://onlyminecraft818-alt.github.io/sample2/',
+    brief: 'Build a simpler, more conventional portfolio layout as a design exercise — outside the desktop-OS concept — deployed live via GitHub Pages.',
+    problem: 'Not every portfolio context calls for an interactive desktop metaphor; sometimes a straightforward scrolling layout communicates faster.',
+    approach: 'Built a traditional single-page portfolio structure — intro, work, contact — as a comparison point against the WARFRAME OS approach.',
+    features: [
+      'Straightforward scrolling single-page layout',
+      'Sections for intro, work and contact',
+      'Deployed live on GitHub Pages',
+    ],
+    challenges: [
+      { t: 'Design restraint', d: 'The hardest part was resisting the urge to over-engineer it and instead keeping the layout simple and legible.' },
+    ],
+    lessons: ['Not every project needs to be the most ambitious version — simple, clean execution is its own skill'],
+    gallery: ['🧑‍💻','📄','🗂️'],
+  },
+  sample3: {
+    icon: '🌐', name: 'LANDING PAGE — SAMPLE 3', state: 'active',
+    tagline: 'A second landing page exploration, iterating on layout and visual style.',
+    stack: ['HTML', 'CSS', 'JavaScript'], github: '#', demo: 'https://onlyminecraft818-alt.github.io/sample3/',
+    brief: 'A second landing page build exploring a different visual direction from Sample — deployed live via GitHub Pages.',
+    problem: 'One landing page template doesn\'t show range — wanted to prove the first one wasn\'t a one-off.',
+    approach: 'Reused the core structural lessons from the first landing page sample but pushed a different visual style and content layout.',
+    features: [
+      'Alternate visual direction from Sample',
+      'Responsive layout across breakpoints',
+      'Deployed live on GitHub Pages',
+    ],
+    challenges: [
+      { t: 'Differentiation', d: 'Making it feel genuinely different from Sample rather than a reskin required rethinking section order, not just colors.' },
+    ],
+    lessons: ['Iterating on your own past work is a fast way to sharpen design instincts'],
+    gallery: ['🌐','🎨','📱'],
+  },
+};
+
+function renderProjectsGrid() {
+  const list = Object.entries(projectData);
+  const hero = list.find(([, p]) => p.hero);
+  const rest = list.filter(([, p]) => !p.hero);
+
+  // Builds one label→value→↓-connector block, e.g. "Problem" / problem text / ↓.
+  // `lines` can be a single string (Problem, Solution) or an array (Features,
+  // Lessons Learned render one line per item). `last` skips the trailing ↓.
+  const stackBlock = (label, lines, last) => `
+    <div class="pcard-stack-label">${label}</div>
+    ${(Array.isArray(lines) ? lines : [lines]).map(l => `<div class="pcard-stack-line">${l}</div>`).join('')}
+    ${last ? '' : '<div class="pcard-stack-connector" aria-hidden="true">↓</div>'}
+  `;
+
+  // Card is a <div> (not <button>) precisely because it now contains a second,
+  // independently-clickable control (the copy icon) — a <button> can't legally
+  // nest another <button>, and browsers silently mangle that instead of erroring.
+  // Keyboard/screen-reader access to "open detail" is preserved via
+  // tabindex + role="button" + Enter/Space handling in onkeydown.
+  const cardHtml = ([id, p], i) => `
+    <div class="pcard ${p.hero ? 'hero' : ''}" style="animation-delay:${0.06 * i}s"
+         role="button" tabindex="0"
+         onclick="openProjectDetail('${id}')"
+         onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectDetail('${id}');}"
+         aria-label="View details for ${p.name}">
+      <div class="pcard-glow" aria-hidden="true"></div>
+      ${p.hero ? `<div class="pcard-hero-badge">★ Hero Project</div>` : ''}
+      <div class="pcard-top">
+        <div class="pcard-head">
+          <div class="pcard-icon" aria-hidden="true">${p.icon}</div>
+          <div class="pcard-name">${p.name}</div>
+        </div>
+        <button type="button" class="pcard-copy-btn" title="Copy summary" aria-label="Copy ${p.name} summary to clipboard"
+                onclick="event.stopPropagation(); copyProjectSummary('${id}', this);">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+        </button>
+      </div>
+      <div class="pcard-stack">
+        ${stackBlock('Problem', p.problem)}
+        ${stackBlock('Solution', p.approach)}
+        ${stackBlock('Features', p.features)}
+        ${stackBlock('Lessons Learned', p.lessons, true)}
+      </div>
+      <div class="pcard-stack-tags">${p.stack.map(t => `<span class="c-tag">${t}</span>`).join('')}</div>
+      <div class="pcard-foot">
+        <div class="pcard-state ${p.state}"><div class="pcard-state-dot" aria-hidden="true"></div>${p.state}</div>
+        <div class="pcard-cta" aria-hidden="true">View Details →</div>
+      </div>
+    </div>
+  `;
+
+  return `
+    <div class="proj-wrap">
+      <div class="c-label">Active repositories</div>
+      <h2 class="c-h1" style="margin-bottom:16px">Projects</h2>
+      <div class="proj-grid-premium">
+        ${hero ? cardHtml(hero, 0) : ''}
+        ${rest.map((entry, i) => cardHtml(entry, i + 1)).join('')}
+      </div>
+    </div>
+  `;
+}
+
+// Copies a plain-text Problem/Solution/Features/Lessons summary of a project
+// to the clipboard — strips any inline HTML (e.g. <b> tags used in the prose
+// fields) since clipboard text should be plain, not markup soup.
+function stripHtml(s) { return s.replace(/<[^>]*>/g, ''); }
+
+async function copyProjectSummary(id, btnEl) {
+  const p = projectData[id];
+  if (!p) return;
+  const text = [
+    p.name,
+    '',
+    'Problem:', stripHtml(p.problem),
+    '',
+    'Solution:', stripHtml(p.approach),
+    '',
+    'Features:', ...p.features.map(f => `- ${stripHtml(f)}`),
+    '',
+    'Lessons Learned:', ...p.lessons.map(l => `- ${stripHtml(l)}`),
+  ].join('\n');
+
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch (err) {
+    // Clipboard API can fail (permissions, insecure context, older Safari) —
+    // fail visibly rather than pretending it worked, since a silent no-op
+    // here means the user pastes nothing and blames themselves.
+    console.error('Copy failed:', err);
+    btnEl.title = 'Copy failed — try selecting manually';
+    return;
+  }
+
+  const original = btnEl.innerHTML;
+  btnEl.classList.add('copied');
+  btnEl.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>';
+  btnEl.title = 'Copied!';
+  setTimeout(() => {
+    btnEl.classList.remove('copied');
+    btnEl.innerHTML = original;
+    btnEl.title = 'Copy summary';
+  }, 1500);
+}
+
+function renderProjectDetail(id) {
+  const p = projectData[id];
+  if (!p) return '';
+  return `
+    <div class="pdetail">
+      <div class="pdetail-hero">
+        <button type="button" class="pdetail-back" onclick="closeProjectDetail()">← Back to Projects</button>
+        <div class="pdetail-top">
+          <div class="pdetail-icon" aria-hidden="true">${p.icon}</div>
+          <div>
+            <div class="pdetail-name">${p.name}</div>
+            <div class="pdetail-tagline">${p.tagline}</div>
+          </div>
+        </div>
+        <div class="pdetail-links">
+          <a class="pdetail-link primary" href="${p.demo}" target="_blank" rel="noopener noreferrer">▸ Live Demo</a>
+          ${p.github && p.github !== '#' ? `<a class="pdetail-link" href="${p.github}" target="_blank" rel="noopener noreferrer">🐙 GitHub</a>` : `<span class="pdetail-link" style="opacity:.6;cursor:default">🌐 Deployed on GitHub Pages</span>`}
+        </div>
+      </div>
+
+      <div class="pdetail-body">
+        ${section('01', 'Mission Brief', `<div class="pdetail-text">${p.brief}</div>`)}
+        ${section('02', 'Problem', `<div class="pdetail-text">${p.problem}</div>`)}
+        ${section('03', 'Approach', `<div class="pdetail-text">${p.approach}</div>`)}
+        ${section('04', 'Tech Stack', `<div class="pdetail-stack">${p.stack.map(t => `<span class="c-tag signal">${t}</span>`).join('')}</div>`)}
+        ${section('05', 'Features', `<div class="pdetail-feature-list">${p.features.map(f => `<div class="pdetail-feature"><span class="fi">▸</span>${f}</div>`).join('')}</div>`)}
+        ${section('06', 'Challenges', `<div class="pdetail-challenge">${p.challenges.map(c => `<div class="pdetail-challenge-item"><div class="ct">${c.t}</div><div class="cd">${c.d}</div></div>`).join('')}</div>`)}
+        ${section('07', 'Lessons Learned', `<div class="pdetail-lessons">${p.lessons.map(l => `<div class="pdetail-lesson"><span class="li">◆</span>${l}</div>`).join('')}</div>`)}
+        ${section('08', 'Gallery', `<div class="pdetail-gallery">${p.gallery.map(g => `<div class="pdetail-gallery-item" data-label="preview">${g}</div>`).join('')}</div>`)}
+      </div>
+    </div>
+  `;
+
+  function section(num, label, body) {
+    return `
+      <div>
+        <div class="pdetail-section-label">
+          <div class="num">${num}</div>
+          <div class="lbl">${label}</div>
+          <div class="pdetail-section-line"></div>
+        </div>
+        ${body}
+      </div>
+    `;
+  }
+}
+
+function openProjectDetail(id) {
+  const body = document.getElementById('body-projects');
+  if (!body) return;
+  body.scrollTop = 0;
+  body.innerHTML = renderProjectDetail(id) + '<div class="win-scanlines"></div>';
+}
+
+function closeProjectDetail() {
+  const body = document.getElementById('body-projects');
+  if (!body) return;
+  body.scrollTop = 0;
+  body.innerHTML = renderProjectsGrid() + '<div class="win-scanlines"></div>';
+}
+
+// ─── FLOATING AI ASSISTANT (modular, memory-ready, no backend) ─────────────
+// Architecture:
+//   Assistant.memory    → conversation state, persisted to localStorage
+//   Assistant.knowledge → static Q&A knowledge base (stand-in for a real model/API)
+//   Assistant.respond()  → pure function: (text, memory) -> reply string
+//   Everything else is just UI plumbing around those three pieces, so wiring
+//   in a real backend later means only replacing knowledge/respond/memory.
+const Assistant = (() => {
+
+  // ── Config ──────────────────────────────────────────────────────────
+  // TODO: replace with your real Formspree form ID from https://formspree.io
+  // (Dashboard → New Form → copy the endpoint, e.g. "https://formspree.io/f/abcdwxyz")
+  const FORMSPREE_ENDPOINT = 'https://formspree.io/f/YOUR_FORM_ID';
+  const STORAGE_KEY = 'shreyash_os_assistant_history_v1';
+
+  // ── Memory layer ──────────────────────────────────────────────────────
+  // Persisted to localStorage so a visitor's chat survives page reloads.
+  const memory = {
+    history: [],                // [{ role: 'user'|'bot', text, ts }]
+    context: {},                // free-form slots the "model" can read/write
+    save() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ history: this.history, context: this.context }));
+      } catch (e) { /* storage unavailable — fail silently */ }
+    },
+    load() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        this.history = Array.isArray(parsed.history) ? parsed.history : [];
+        this.context = parsed.context || {};
+        return parsed;
+      } catch (e) { return null; }
+    },
+    remember(role, text) {
+      this.history.push({ role, text, ts: Date.now() });
+      this.save();
+    },
+    reset() {
+      this.history = [];
+      this.context = {};
+      this.save();
+    },
+  };
+
+  // ── Visitor-question logging (fire-and-forget webhook) ────────────────
+  // Sends every user question to Formspree so Shreyash can review what
+  // visitors are asking. Silently no-ops if the endpoint isn't configured
+  // or the request fails — never blocks or breaks the chat experience.
+  function logQuestion(text) {
+    if (!FORMSPREE_ENDPOINT || FORMSPREE_ENDPOINT.includes('YOUR_FORM_ID')) return;
+    try {
+      fetch(FORMSPREE_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          question: text,
+          page: location.href,
+          time: new Date().toISOString(),
+        }),
+      }).catch(() => {});
+    } catch (e) { /* ignore — logging must never break the UI */ }
+  }
+
+  // ── Knowledge base (swap for a real API call later) ───────────────────
+  // Each entry: array of trigger keywords/phrases -> reply. First match wins,
+  // so more specific multi-word triggers are listed before broad single words.
+  const knowledgeBase = [
+    { keys: ['who is shreyash', 'who are you', 'who'], reply: "Shreyash is a security researcher, AI engineer, and full-stack developer. He builds at the intersection of AI and cybersecurity — and yes, he built the OS you're clicking around in right now." },
+    { keys: ['shreyash'], reply: "Shreyash is a security researcher, AI engineer, and full-stack developer based in India, starting B.Tech CSE with a Cybersecurity specialization in 2026." },
+    { keys: ['warframe', 'this os', 'this website', 'this site'], reply: "WARFRAME OS is this entire interface — a browser-based desktop environment with draggable windows, a dock, snapping, and a live terminal, built from scratch in HTML/CSS/JS. It's the hero project — open the Projects app to see the full breakdown: problem, approach, stack, challenges, everything." },
+    { keys: ['landing page'], reply: "There are two landing page samples in the Projects app — quick explorations of layout, hierarchy and visual style, both deployed live on GitHub Pages." },
+    { keys: ['portfolio sample', 'portfolio site'], reply: "There's also a simpler, more traditional portfolio sample in the Projects app — built as a design exercise outside the desktop-OS concept." },
+    { keys: ['project'], reply: "There's a full Projects app with detailed case studies — Mission Brief, Problem, Approach, Stack, Challenges, Lessons Learned. WARFRAME OS (this OS itself) is the flagship, plus a few landing page and portfolio samples. Want me to open it?" },
+    { keys: ['resume', 'cv'], reply: "You can grab the resume directly — I can trigger the download for you, or open the Resume app to view it first." },
+    { keys: ['contact', 'email', 'reach', 'get in touch'], reply: "Best way to reach Shreyash: email at dtdshrey@gmail.com, or GitHub — all listed in the Contact app." },
+    { keys: ['skill', 'stack', 'tech stack', 'technologies'], reply: "Frontend, Backend and AI are all marked ONLINE, Cybersecurity is currently in TRAINING. Check the Skills app for the full live system-status view." },
+    { keys: ['cybersecurity', 'security', 'soc'], reply: "Shreyash is aspiring toward Security Operations Center (SOC) work — Blue Team practices, secure software development, and starting a Cybersecurity-specialized B.Tech in 2026." },
+    { keys: ['journey', 'timeline', 'how did', 'started coding', 'when did'], reply: "Shreyash's journey started in 10th grade with his first HTML & CSS, then moved into JavaScript, and now into building full systems like WARFRAME OS. Check the Journey timeline for the full path." },
+    { keys: ['github'], reply: "You can find Shreyash's projects and repos on GitHub — linked in the Contact app, and each project in the Projects app links to its live demo." },
+    { keys: ['age', 'old are you'], reply: "That's a bit personal for a portfolio bot to answer! Try asking about Shreyash's skills, projects, or journey instead." },
+    { keys: ['location', 'where is shreyash', 'based in', 'from'], reply: "Shreyash is based in India." },
+    { keys: ['available', 'hire', 'freelance', 'work with'], reply: "For availability or opportunities, the best move is to reach out directly via the Contact app — email is the fastest way to get a response." },
+    { keys: ['thank', 'thanks'], reply: "Anytime. Anything else you want to know?" },
+    { keys: ['hello', 'hey there', 'hiya'], reply: "Hey! Ask me about Shreyash, WARFRAME OS, his projects, or how to get in touch." },
+    { keys: ['hi'], reply: "Hi there! Try asking about WARFRAME OS or his projects." },
+  ];
+
+  const fallback = "Good question — I don't have a scripted answer for that yet, but try asking about Shreyash, WARFRAME OS, his projects, skills, or how to contact him. Your question's been noted so he can add a real answer!";
+
+  // ── Suggested prompts (drive both the UI chips and their actions) ─────
+  const suggestions = [
+    { icon: '👤', label: 'Who is Shreyash?', action: () => Assistant.ask('Who is Shreyash?') },
+    { icon: '🖥️', label: 'Tell me about WARFRAME OS', action: () => Assistant.ask('Tell me about WARFRAME OS') },
+    { icon: '📁', label: 'Show Projects', action: () => { Assistant.ask('Show Projects'); setTimeout(() => openWindow('projects'), 500); } },
+    { icon: '📄', label: 'Download Resume', action: () => { Assistant.ask('Download Resume'); setTimeout(() => openWindow('resume'), 500); } },
+    { icon: '📡', label: 'Contact', action: () => { Assistant.ask('Contact'); setTimeout(() => openWindow('contact'), 500); } },
+  ];
+
+  // ── Pure responder — swap this for a real API call later ──────────────
+  function respond(text) {
+    const lc = text.toLowerCase();
+    for (const entry of knowledgeBase) {
+      if (entry.keys.some(k => lc.includes(k))) return entry.reply;
+    }
+    return fallback;
+  }
+
+  // ── UI plumbing ─────────────────────────────────────────────────────
+  let isOpen = false;
+  let hasGreeted = false;
+
+  function el(sel) { return document.querySelector(sel); }
+
+  function renderGreeting() {
+    const body = el('#assist-body');
+    const hasHistory = memory.history.length > 0;
+    body.innerHTML = `
+      <div class="ai-messages" id="assist-messages">
+        <div class="ai-msg">
+          <div class="ai-avatar bot">🤖</div>
+          <div class="ai-bubble bot">Hey! I'm Shreyash's AI assistant. Ask me anything, or try one of these:</div>
+        </div>
+      </div>
+      <div class="assist-suggestions" id="assist-suggestions">
+        ${suggestions.map((s, i) => `
+          <div class="assist-chip" style="animation-delay:${0.4 + i * 0.06}s" data-idx="${i}">
+            <span class="ci">${s.icon}</span>${s.label}
+          </div>
+        `).join('')}
+      </div>
+    `;
+    body.querySelectorAll('.assist-chip').forEach(chip => {
+      chip.addEventListener('click', () => suggestions[+chip.dataset.idx].action());
+    });
+
+    // Replay any persisted history underneath the greeting, instantly (no typing animation)
+    if (hasHistory) {
+      const messages = el('#assist-messages');
+      memory.history.forEach(({ role, text }) => {
+        const msg = document.createElement('div');
+        msg.className = `ai-msg ${role === 'user' ? 'user' : ''}`;
+        msg.innerHTML = role === 'user'
+          ? `<div class="ai-avatar user">👤</div><div class="ai-bubble user"></div>`
+          : `<div class="ai-avatar bot">🤖</div><div class="ai-bubble bot"></div>`;
+        msg.querySelector('.ai-bubble').textContent = text;
+        messages.appendChild(msg);
+      });
+      scrollToBottom();
+    }
+  }
+
+  function scrollToBottom() {
+    const body = el('#assist-body');
+    if (body) body.scrollTop = body.scrollHeight;
+  }
+
+  function addBubble(role, text) {
+    const messages = el('#assist-messages') || (() => {
+      // suggestions were showing with no message list yet on very first render — guard
+      renderGreeting();
+      return el('#assist-messages');
+    })();
+    const msg = document.createElement('div');
+    msg.className = `ai-msg ${role === 'user' ? 'user' : ''}`;
+    msg.innerHTML = role === 'user'
+      ? `<div class="ai-avatar user">👤</div><div class="ai-bubble user"></div>`
+      : `<div class="ai-avatar bot">🤖</div><div class="ai-bubble bot"></div>`;
+    messages.appendChild(msg);
+    scrollToBottom();
+    return msg.querySelector('.ai-bubble');
+  }
+
+  function addTypingIndicator() {
+    const messages = el('#assist-messages');
+    const msg = document.createElement('div');
+    msg.className = 'ai-msg';
+    msg.innerHTML = `<div class="ai-avatar bot">🤖</div><div class="ai-bubble bot"><div class="ai-typing-dots"><span></span><span></span><span></span></div></div>`;
+    messages.appendChild(msg);
+    scrollToBottom();
+    return msg;
+  }
+
+  // Character-by-character typing animation for the bot's reply
+  function typeInto(bubbleEl, text, onDone) {
+    let i = 0;
+    const speed = 14; // ms per character — tune for feel
+    (function tick() {
+      bubbleEl.textContent = text.slice(0, i);
+      scrollToBottom();
+      i++;
+      if (i <= text.length) {
+        setTimeout(tick, speed);
+      } else if (onDone) onDone();
+    })();
+  }
+
+  function ask(text) {
+    text = (text || '').trim();
+    if (!text) return;
+    if (!isOpen) open();
+
+    memory.remember('user', text);
+    logQuestion(text);
+    addBubble('user', text).textContent = text;
+
+    const input = el('#assist-input');
+    if (input) input.value = '';
+    setSending(true);
+
+    const typingRow = addTypingIndicator();
+    const thinkDelay = 500 + Math.random() * 400;
+
+    setTimeout(() => {
+      const reply = respond(text, memory);
+      typingRow.remove();
+      const bubble = addBubble('bot', '');
+      typeInto(bubble, reply, () => {
+        memory.remember('bot', reply);
+        setSending(false);
+      });
+    }, thinkDelay);
+  }
+
+  function send() {
+    const input = el('#assist-input');
+    if (!input) return;
+    ask(input.value);
+  }
+
+  function setSending(state) {
+    const btn = el('#assist-send');
+    if (btn) btn.disabled = state;
+  }
+
+  function open() {
+    isOpen = true;
+    el('#assistant-root').classList.add('open');
+    el('#assist-panel')?.setAttribute('aria-hidden', 'false');
+    el('#assist-fab')?.setAttribute('aria-expanded', 'true');
+    el('#assist-fab')?.setAttribute('aria-label', 'Close AI assistant');
+    if (!hasGreeted) { renderGreeting(); hasGreeted = true; }
+    setTimeout(() => el('#assist-input')?.focus(), 200);
+  }
+
+  function close() {
+    isOpen = false;
+    el('#assistant-root').classList.remove('open');
+    el('#assist-panel')?.setAttribute('aria-hidden', 'true');
+    el('#assist-fab')?.setAttribute('aria-expanded', 'false');
+    el('#assist-fab')?.setAttribute('aria-label', 'Open AI assistant');
+  }
+
+  function toggle() {
+    isOpen ? close() : open();
+  }
+
+  function initInputHandlers() {
+    memory.load();
+    const input = el('#assist-input');
+    if (!input) return;
+    input.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && !input.disabled) send();
+    });
+  }
+
+  return { open, close, toggle, ask, send, memory, knowledgeBase, _init: initInputHandlers };
+})();
+
+document.addEventListener('DOMContentLoaded', () => Assistant._init());
+// In case DOMContentLoaded already fired (script is at end of body), init immediately too.
+Assistant._init();
+
+// ─── RESUME DATA (embedded PDF, no backend needed) ─────────────────────
+const RESUME_PDF_BASE64 = "JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUgo+PgplbmRvYmoKMiAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjEgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iagozIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhLUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YyIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNCAwIG9iago8PAovQ29udGVudHMgOCAwIFIgL01lZGlhQm94IFsgMCAwIDYxMiA3OTIgXSAvUGFyZW50IDcgMCBSIC9SZXNvdXJjZXMgPDwKL0ZvbnQgMSAwIFIgL1Byb2NTZXQgWyAvUERGIC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1hZ2VJIF0KPj4gL1JvdGF0ZSAwIC9UcmFucyA8PAoKPj4gCiAgL1R5cGUgL1BhZ2UKPj4KZW5kb2JqCjUgMCBvYmoKPDwKL1BhZ2VNb2RlIC9Vc2VOb25lIC9QYWdlcyA3IDAgUiAvVHlwZSAvQ2F0YWxvZwo+PgplbmRvYmoKNiAwIG9iago8PAovQXV0aG9yIChTaHJleWFzaCBTcml2YXN0YXZhKSAvQ3JlYXRpb25EYXRlIChEOjIwMjYwODA0MDg0MDA1KzAwJzAwJykgL0NyZWF0b3IgKFwodW5zcGVjaWZpZWRcKSkgL0tleXdvcmRzICgpIC9Nb2REYXRlIChEOjIwMjYwODA0MDg0MDA1KzAwJzAwJykgL1Byb2R1Y2VyIChSZXBvcnRMYWIgUERGIExpYnJhcnkgLSBcKG9wZW5zb3VyY2VcKSkgCiAgL1N1YmplY3QgKFwodW5zcGVjaWZpZWRcKSkgL1RpdGxlIChTaHJleWFzaCBTcml2YXN0YXZhIC0gUmVzdW1lKSAvVHJhcHBlZCAvRmFsc2UKPj4KZW5kb2JqCjcgMCBvYmoKPDwKL0NvdW50IDEgL0tpZHMgWyA0IDAgUiBdIC9UeXBlIC9QYWdlcwo+PgplbmRvYmoKOCAwIG9iago8PAovRmlsdGVyIFsgL0FTQ0lJODVEZWNvZGUgL0ZsYXRlRGVjb2RlIF0gL0xlbmd0aCAyMTIxCj4+CnN0cmVhbQpHYXUwRD1gYFJeJjpWcy9rYzFiUiwubGRMIzwnNEgraWZhOy07O1ktajw2MW4jWit1N1g9VC4nQzQ/KWgsYiQ7KDFDNC4vUidyZ1lZTFVaQGdKR3IiWG9DbHReZl9hQz9KOGRLY2xbaSs9V1szUmkxYl9sbXRrPi8kc151LF5eYjxDOSddWTFgWzxhbj9FQWplJyJzPWNXY2Fnc1heWEFDamElQktoJmVzMFMtVi8nZmBYWFg/OlpFYiRUV3E/J0QyPFhnPWYoc3JXVjB1IzVHPTshNSg0XjljSWhpWCY1PG80NmgtZkBBK2k9YkJBTmRPRU5Obkp1KXJfbWxKZmo4TmI8RXIuKXNRTmJiPTZkNS48QShFMmxvJ2Uhc0RUdTMoLjAlR24mbj9yL2BsTjdYPGZKb146JCItY04lS0s1WCEqRCYyOyYyKGwkZG40TGBhQjdMWG9NUyxJX0dSbkEjS2d0ME4xYUZIXmtXXz43alo8NFZfKXJxUVdjaT0zSD5SYFRzRyJOTD88dCIvWTYsOlpIYDs7QW9pc1AiaVBrLEkoTGBAZzEzaEIvRWZoX1BxLk5DbytiVFEnSXMhLEZXMiZqMk9CUC1PQ0NWO1haNURObVZGVSUwKkorWDxzPVxyUkZLPjdqZDBpJUVsZEI+XVxYPE5NKktsXChVLGNgcUxnMzdgMDc+Ij4pLk4hKmZzVVYiKEIxOE5yXzoob2BuR0ZOYjExMGg1LzZGYVRjYEkyWWg7bkE/MlJgK1UmZEdjWiNMIiJIJkVqYXRWTWohaDJIU0BbYF5APjVeKCI+VkVOM1xLNWRAOzg1ZzszJ1xSQE1bYW0vZ0FdKCkwRTVYPlNmMHQ9NiMzIzxCLG5YJEBQTVpRak9IdCgvWWQvRjlsJjNLb0QpUk4hUiNBPFQkRGU4SUtqX20kKzsyIyFBNSthQjpXKWZGZ0JELCkkbVQhMT9TbCg2bzUwT3J1VVQ2OEAjQHJlSUBhY3BtPWY5PW5EdG5lbSN0SyZmJj4vRWwuXVRbJWViXnNkQlYtVCJoXFZMZj1mUmFhKTZeU3AmQzFRMTklakAhdEIhaz82KktZWXBPcD5daiVAUzI8RmViTl1cKnVZYzVdZF9AL2xYO1xbMGVOLkZXNywoaWZMM1xTMW00OTc1PDlhJWMzK2slV0UnYUs5U2A4UTU3OVUiSFlyKVM8Wi9PI0hBPCRVQFoiMVtuSi9rJXBFajk8LSZdWStALEFDREUsUzkuY0gySUFgYkYlaW9hP0k8UkFnUkpwNGJtSylISCJHamIwTzMqQFA+QWZNa20rM1xZKV5NSEctZGguX3JdcmlzZ1dAUjxgIU42ISR0ckY6RVlWZ2onQjVicWlQPGhZVEFBXT9GZ25MKz1RU2pUV1hoPj8sX0c6X0JaPTtoXkZwNVhrJzFLR2VpPGVeLG1OJkpCVFRsVmM8STkhdWtpLGFwNG10dFFHaWtMITY1byUrZmZOTyQ6JD9wSmAmZStGYE1ASCtCXUBZbEpbRHRvJiwoMHI8bT8qSmBcSzR1QEM2czMsLGNZIjAzJj0sOWZGLCwpRmNDbEhDSVFdPV4sT047ZSNyI3JrclNaNSghZjw3N0c1OEpeLCFeYEk2Rm8+JENhXFY/Y3I7Q2JVWzhdO1dhMyFWaitTbz8uMEkuOzxtdF9bRDlFLmhsbC06clUiXSRHSlg3JmFbOXQ8aFdFbWInUSkpT2dHXzc9Tz1xOSVSWjZdcC4mX04zaGQ+NkxEX0wkJEtMYSlRJUpzRylFaV0qP3F0ci5nVClZUFteXnEjOSImP2NHN1sxdSExUFIqVTRxcjhITU4qVClfNV1pPTFkYkZYJT5rI0EpLyFDPGlRLi5raSNpbW1VKy86dFBjQ3VCakInX0JOK1NrKGZpImVYQiNKWVFCcUBOPz1LMmltQlZoU1YsOC9CK0ZOIWooQHNQPls8JTllWj5jdHQ5MWY7UW46J1ZZKDNrNCJKcEdBP2AkV0pvMTNgWiVfcTk/Ii5VdEk/SjQqNVxMNWZJOG9VZigoLUBHc11uRUtPZV5LZmJQYSRFRXAwSE8uND0zIzZWM1hyajxRZmwzV2ZYPT8hWVkmSSE5Smc9SkI4aThjJy5cXWpxRUp0I11pRjRpVj1UV2o3NkxVamFXWlcoSz11LFAlJGpxYEw3VVgjJjAnPy9aTGtXRzU/dSthYC9iYjZdSW81WGtJYDUoMklzOiQ6SWNLJWtLWS1QZDxoP2g8TV8wXThdbGM5KzQ4Zl9ubkYvKzg1L09naUB1PUtFX3BuY10lSSlqJmkjXzlaS3VXPWAscVYzPG1caDdaTE1rXkcoazApTk9HUlVqNWVsPiM9MjMuM0JEIWdjN11yXE0tLilrOyU5PjY5PEREVFxsbkwqTVEvJDhqb21HOS9NTHUtaVNUanNSZ1RDNEJOVTVUcml1S3RwPyo+PUNjVyNycTNzYDhYSUpJLiFfXmNjPWlLYnI4Q1N1WSs2NjM8US8iX1ZDPUYhKmwkJ3JiJSZTTy0kaGVtRlkjPDFwZU4oW3FaZ1lJM3FyPCU0Z15ZUCswZ0M6YjFZLlo0STFZQi8lKjNkaWRtQ21AW2NbMGpkP0x0ZjMtSkAuYVJqKjV1OTskMW1mXVlUb1ssMC1iKVNjJmhYX2MtYVQhIzNiSHItdSJbNSlWZjg0KEkzXVcrIjBUbTxyRTBBQWghJlc3TEdLQ1Y7SlphImZGVkpfdFNaQjdjPylKOGRPJmkqUipVMiVWSjNLbGp1Z1VESUosNWhlLkI8JjU7YGRCUVlNUkxkVlRbc0RrMztGWlldJDM4fj5lbmRzdHJlYW0KZW5kb2JqCnhyZWYKMCA5CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDA2MSAwMDAwMCBuIAowMDAwMDAwMTAyIDAwMDAwIG4gCjAwMDAwMDAyMDkgMDAwMDAgbiAKMDAwMDAwMDMyMSAwMDAwMCBuIAowMDAwMDAwNTE0IDAwMDAwIG4gCjAwMDAwMDA1ODIgMDAwMDAgbiAKMDAwMDAwMDg4MyAwMDAwMCBuIAowMDAwMDAwOTQyIDAwMDAwIG4gCnRyYWlsZXIKPDwKL0lEIApbPGU5MTgwNDY3M2IzZjMxNzM5ZWQ2OWJmNmIwOGNlNjg1PjxlOTE4MDQ2NzNiM2YzMTczOWVkNjliZjZiMDhjZTY4NT5dCiUgUmVwb3J0TGFiIGdlbmVyYXRlZCBQREYgZG9jdW1lbnQgLS0gZGlnZXN0IChvcGVuc291cmNlKQoKL0luZm8gNiAwIFIKL1Jvb3QgNSAwIFIKL1NpemUgOQo+PgpzdGFydHhyZWYKMzE1NAolJUVPRgo=";
+
+function downloadResume() {
+  const link = document.createElement('a');
+  link.href = 'data:application/pdf;base64,' + RESUME_PDF_BASE64;
+  link.download = 'Shreyash_Srivastava_Resume.pdf';
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+}
+
+const windowDefs = {
+  projects: {
+    title: 'PROJECTS.DIR',
+    width: 760, height: 560,
+    content: () => renderProjectsGrid(),
+    afterMount: () => {}
+  },
+  about: {
+    title: 'ABOUT.ME',
+    width: 480, height: 560,
+    content: () => `
+      <div class="about-wrap">
+        <div class="about-intro">
+          <div class="about-kicker"><div class="status-dot pulse"></div>ORIGIN STORY</div>
+          <h2 class="about-title">How I got here</h2>
+          <div class="about-sub">Not a resume — a timeline of what actually happened, in order.</div>
+        </div>
+        <div class="story">
+          ${[
+            {
+              icon: '⌨️', tag: '10th Grade · 2023', title: 'Started Coding — HTML & CSS',
+              desc: 'Wrote my first lines of <b>HTML and CSS</b> in 10th grade and got hooked immediately. No plan yet — just curiosity about <b>how things worked under the hood</b>.',
+              state: 'done'
+            },
+            {
+              icon: '📜', tag: 'Next Step', title: 'Picked up JavaScript',
+              desc: 'Moved from static pages to <b>JavaScript</b> and other languages — static markup wasn\'t enough once I wanted things to actually <b>do</b> something.',
+              state: 'done'
+            },
+            {
+              icon: '🖥️', tag: 'Shipped', title: 'Built WARFRAME OS',
+              desc: 'Designed and built <b>WARFRAME OS</b> — this entire browser-based desktop environment, from scratch. Windows, dock, drag, resize, the works. This is where "just curious" became "actually building things."',
+              state: 'done'
+            },
+            {
+              icon: '🎓', tag: '2026', title: 'Starting B.Tech CSE — Cybersecurity',
+              desc: 'Enrolling in <b>B.Tech Computer Science with a Cybersecurity specialization</b> in 2026, to turn self-taught instinct into structured, deep technical knowledge.',
+              state: 'now'
+            },
+            {
+              icon: '🎯', tag: 'Future Goal', title: 'SOC Analyst',
+              desc: 'The destination: becoming a <b>SOC Analyst</b> — sitting at the intersection of everything learned so far, defending real systems against real threats.',
+              state: 'goal'
+            },
+          ].map(n => `
+            <div class="story-node ${n.state}">
+              <div class="story-node-marker">${n.icon}</div>
+              <div class="story-node-body">
+                <div class="story-node-tag">${n.tag}</div>
+                <div class="story-node-title">${n.title}</div>
+                <div class="story-node-desc">${n.desc}</div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `
+  },
+  journey: {
+    title: 'JOURNEY.LOG',
+    width: 480, height: 500,
+    content: () => `
+      <div class="content">
+        <div class="c-label">Timeline</div>
+        <h2 class="c-h1" style="margin-bottom:20px">Journey</h2>
+        <div class="timeline">
+          ${[
+            { year: '2026', title: 'Starting B.Tech CSE — Cybersecurity', desc: 'Enrolling in B.Tech Computer Science with a Cybersecurity specialization, to build structured depth on top of everything self-taught so far.', current: true },
+            { year: '2026', title: 'Built WARFRAME OS', desc: 'Designed and shipped this entire browser-based desktop environment from scratch — windows, dock, drag/resize, snapping, a live terminal — no framework.', current: false },
+            { year: '2023', title: 'Picked up JavaScript', desc: 'Moved past static HTML/CSS into JavaScript and other languages, once I wanted pages to actually do something instead of just sit there.', current: false },
+            { year: '10th Grade — 2023', title: 'First Line of Code — HTML & CSS', desc: 'Wrote my first lines of HTML and CSS in 10th grade. Got hooked immediately.', current: false },
+          ].map(e => `
+            <div class="tl-item">
+              <div class="tl-dot ${e.current ? 'current' : ''}"></div>
+              <div class="tl-year">${e.year}</div>
+              <div class="tl-title">${e.title}</div>
+              <div class="tl-desc">${e.desc}</div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `
+  },
+  skills: {
+    title: 'SKILLS.SYS',
+    width: 600, height: 560,
+    content: () => `
+      <div class="sysmon">
+        <div class="sysmon-header">
+          <div class="sysmon-title-block">
+            <div class="c-label">Capability matrix</div>
+            <h2 class="sysmon-title">System Status</h2>
+          </div>
+          <div class="sysmon-live"><div class="sysmon-live-dot"></div>Live</div>
+        </div>
+
+        <div class="sysmon-modules">
+          ${[
+            { icon: '🎨', name: 'Frontend', desc: 'UI systems, layout, animation', status: 'online' },
+            { icon: '⚙️', name: 'Backend', desc: 'Servers, APIs, data flow', status: 'online' },
+            { icon: '🛡️', name: 'Cybersecurity', desc: 'SOC fundamentals, threat analysis', status: 'training' },
+            { icon: '🧠', name: 'AI', desc: 'Local + hosted model integration', status: 'online' },
+          ].map(m => `
+            <div class="sysmon-row">
+              <div class="sysmon-row-icon" aria-hidden="true">${m.icon}</div>
+              <div class="sysmon-row-body">
+                <div class="sysmon-row-name">${m.name}</div>
+                <div class="sysmon-row-desc">${m.desc}</div>
+              </div>
+              <div class="sysmon-badge ${m.status}">
+                <div class="sysmon-badge-dot"></div>${m.status === 'online' ? 'Online' : 'Training'}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="sysmon-stack-label">
+          <div class="c-label">Active modules</div>
+          <div class="sysmon-stack-line"></div>
+        </div>
+        <div class="stack-grid">
+          ${[
+            { name: 'HTML', sub: 'core', dot: 'core' },
+            { name: 'CSS', sub: 'core', dot: 'core' },
+            { name: 'Tailwind', sub: 'online', dot: 'on' },
+            { name: 'Three.js', sub: 'online', dot: 'on' },
+            { name: 'Java', sub: 'online', dot: 'on' },
+            { name: 'Python', sub: 'online', dot: 'on' },
+            { name: 'Node.js', sub: 'online', dot: 'on' },
+            { name: 'Django', sub: 'online', dot: 'on' },
+            { name: 'C#', sub: 'learning', dot: 'learn' },
+            { name: 'Git', sub: 'core', dot: 'core' },
+            { name: 'GitHub', sub: 'core', dot: 'core' },
+            { name: 'VS Code', sub: 'core', dot: 'core' },
+            { name: 'Ollama', sub: 'online', dot: 'on' },
+            { name: 'Gemini', sub: 'online', dot: 'on' },
+          ].map((s, i) => `
+            <div class="stack-chip" style="animation-delay:${0.05 * i}s">
+              <div class="stack-chip-dot ${s.dot}"></div>
+              <div class="stack-chip-name">${s.name}</div>
+              <div class="stack-chip-sub">${s.sub}</div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `
+  },
+  resume: {
+    title: 'RESUME.PDF',
+    width: 600, height: 620,
+    content: () => `
+      <div class="rsm">
+        <div class="rsm-page">
+          <div class="rsm-hero">
+            <h2 class="rsm-name">Shreyash Srivastava</h2>
+            <div class="rsm-role">Aspiring SOC Analyst &nbsp;·&nbsp; Full-Stack Developer &nbsp;·&nbsp; AI Computing &nbsp;·&nbsp; UI/UX Designer</div>
+            <div class="rsm-contact">
+              <a href="mailto:dtdshrey@gmail.com">dtdshrey@gmail.com</a>
+              <span class="sep">/</span>
+              <span>+91 XXXXXXXXXX</span>
+              <span class="sep">/</span>
+              <a href="https://github.com/onlyminecraft818-alt" target="_blank" rel="noopener noreferrer">github.com/onlyminecraft818-alt</a>
+            </div>
+            <div class="rsm-download-bar">
+              <button class="rsm-download-btn" onclick="downloadResume()">
+                <span class="dl-icon" aria-hidden="true">⬇</span> Download PDF
+              </button>
+              <span class="rsm-download-note">Shreyash_Srivastava_Resume.pdf &middot; 1 page</span>
+            </div>
+          </div>
+
+          <div class="rsm-body">
+
+            <div>
+              <div class="rsm-h"><div class="rsm-h-num">01</div><div class="rsm-h-label">Summary</div><div class="rsm-h-rule"></div></div>
+              <div class="rsm-summary">Self-taught full-stack developer entering B.Tech Computer Science (Cybersecurity) in 2026, with a strong interest in Security Operations Center (SOC) operations, Blue Team practices, and secure software development. Passionate about building modern web applications, immersive UI experiences, and AI-powered tools. Currently strengthening problem-solving skills through Java (DSA), learning C#, and exploring cybersecurity while developing practical projects.</div>
+            </div>
+
+            <div>
+              <div class="rsm-h"><div class="rsm-h-num">02</div><div class="rsm-h-label">Technical Skills</div><div class="rsm-h-rule"></div></div>
+              <div class="rsm-skills">
+                ${[
+                  ['Languages', 'Java, Python, JavaScript, <b>C# (Learning)</b>'],
+                  ['Frontend', 'HTML5, CSS3, Tailwind CSS, Three.js'],
+                  ['Backend', 'Node.js, Django'],
+                  ['Tools', 'Git, GitHub, VS Code, Ollama, Gemini API'],
+                  ['Learning', 'SOC Analysis, Blue Team Fundamentals, Java DSA'],
+                ].map(([label, val]) => `
+                  <div class="rsm-skill-row">
+                    <div class="rsm-skill-label">${label}</div>
+                    <div class="rsm-skill-value">${val}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div>
+              <div class="rsm-h"><div class="rsm-h-num">03</div><div class="rsm-h-label">Projects</div><div class="rsm-h-rule"></div></div>
+              ${[
+                { name: 'WARFRAME OS', hero: true, desc: 'AI-powered productivity dashboard featuring Gemini &amp; Ollama integration, mission tracking, Pomodoro timer, XP progression, analytics dashboard, and a cyberpunk-inspired interface.' },
+                { name: 'Interactive Coaching Website', hero: false, desc: 'Responsive educational website with structured layouts, admission forms, and modern UI.' },
+                { name: 'UI &amp; Frontend Experiments', hero: false, desc: 'Animated landing pages, glassmorphism components, responsive dashboards, and UI prototypes.' },
+              ].map(p => `
+                <div class="rsm-proj-item">
+                  <div class="rsm-proj-name ${p.hero ? 'hero-mark' : ''}">${p.name}</div>
+                  <div class="rsm-proj-desc">${p.desc}</div>
+                </div>
+              `).join('')}
+            </div>
+
+            <div>
+              <div class="rsm-h"><div class="rsm-h-num">04</div><div class="rsm-h-label">Education</div><div class="rsm-h-rule"></div></div>
+              <div class="rsm-timeline">
+                ${[
+                  { role: 'B.Tech CSE (Cybersecurity)', org: 'LNCTS Group of Colleges', period: '2026 — PRESENT', current: true },
+                  { role: 'Class XII', org: 'SVM Sirka', period: 'COMPLETED', current: false },
+                  { role: 'Class X', org: 'O.P. Jindal School, Patratu', period: 'COMPLETED', current: false },
+                ].map(e => `
+                  <div class="rsm-t-item ${e.current ? 'current' : ''}">
+                    <div class="rsm-t-dot"></div>
+                    <div class="rsm-t-role">${e.role}</div>
+                    <div class="rsm-t-org">${e.org}</div>
+                    <div class="rsm-t-period">${e.period}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div>
+              <div class="rsm-h"><div class="rsm-h-num">05</div><div class="rsm-h-label">Achievements</div><div class="rsm-h-rule"></div></div>
+              ${[
+                'National <b>Gold Medal</b> — Karate (Kata &amp; Kumite)',
+                'NSO Level 1 — <b>AIR 36</b>',
+                'IMO Level 1 — National Rank <b>1132</b>',
+                'AIDPO — <b>AIR 344</b>',
+              ].map((a, i) => `
+                <div class="rsm-ach-row">
+                  <div class="rsm-ach-idx">${String(i + 1).padStart(2, '0')}</div>
+                  <div class="rsm-ach-text">${a}</div>
+                </div>
+              `).join('')}
+            </div>
+
+            <div>
+              <div class="rsm-h"><div class="rsm-h-num">06</div><div class="rsm-h-label">Interests</div><div class="rsm-h-rule"></div></div>
+              <div class="rsm-interests">
+                ${['SOC Analysis','Cybersecurity','Web Development','UI/UX','Artificial Intelligence','Badminton','Chess','Guitar','Music Composing &amp; Lyrics Writing']
+                  .map(i => `<span>${i}</span>`).join('<span class="dot">&bull;</span>')}
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    `
+  },
+  terminal: {
+    title: 'TERMINAL.SH',
+    width: 580, height: 400,
+    bodyClass: 'term-win',
+    content: () => `
+      <div class="term-wrap" id="term-output">
+        <div class="term-line dim">SYSTEM://SHREYASH OS v2.4.1 — kernel 6.1.0-shreyash</div>
+        <div class="term-line dim">Copyright © 2024 Shreyash. All rights reserved.</div>
+        <div class="term-line dim" style="margin-bottom:10px">Type 'help' for available commands.</div>
+        <div class="term-line"><span style="color:var(--phosphor)">shreyash@sys</span><span style="color:var(--text-faint)">:</span><span style="color:var(--signal)">~</span><span style="color:var(--text-faint)">$</span> <span style="color:var(--text-hi)">whoami</span></div>
+        <div class="term-line out" style="margin-bottom:8px">shreyash — security researcher, ai engineer, fullstack dev</div>
+      </div>
+      <div class="term-input-line" style="padding:8px 16px;border-top:1px solid var(--line);">
+        <span class="term-prompt-sym" aria-hidden="true"><span style="color:var(--phosphor)">shreyash@sys</span><span style="color:var(--text-faint)">:</span><span style="color:var(--signal)">~</span><span style="color:var(--text-faint)">$</span> </span>
+        <label class="sr-only" for="term-input">Terminal command input</label>
+        <input class="term-input" id="term-input" type="text" autocomplete="off" spellcheck="false" placeholder="type a command..." />
+      </div>
+    `,
+    afterMount: () => {
+      const input = document.getElementById('term-input');
+      const output = document.getElementById('term-output');
+      const cmds = {
+        help: () => [`<span style="color:var(--phosphor)">Available commands:</span>`, `  whoami      — about me`, `  skills      — list tech skills`, `  projects    — show projects`, `  contact     — get in touch`, `  clear       — clear terminal`, `  neofetch    — system info`, `  uptime      — session info`],
+        whoami: () => [`shreyash — security researcher · ai engineer · fullstack dev`, `Location: India | Status: actively building`],
+        skills: () => [`<span style="color:var(--phosphor)">Languages:</span> Python, Rust, JavaScript, Go, C/C++, Bash`, `<span style="color:var(--phosphor)">AI/ML:</span> PyTorch, TensorFlow, HuggingFace, LangChain`, `<span style="color:var(--phosphor)">Security:</span> PenTest, RevEng, Cryptography, Network Analysis`, `<span style="color:var(--phosphor)">Infra:</span> Docker, Kubernetes, Linux, AWS`],
+        projects: () => [`<span style="color:var(--phosphor)">WARFRAME OS</span>            — Browser-based desktop OS [active]`, `<span style="color:var(--phosphor)">LANDING PAGE — SAMPLE</span>   — Landing page template [active]`, `<span style="color:var(--phosphor)">PORTFOLIO SAMPLE</span>       — Portfolio template [active]`, `<span style="color:var(--phosphor)">LANDING PAGE — SAMPLE 3</span> — Landing page iteration [active]`],
+        contact: () => [`Email:    dtdshrey@gmail.com`, `GitHub:   github.com/onlyminecraft818-alt`],
+        neofetch: () => [
+          `<span style="color:var(--phosphor)">     ██████</span>     <span style="color:var(--phosphor)">shreyash@system</span>`,
+          `<span style="color:var(--phosphor)">   ██████████</span>   <span style="color:var(--text-faint)">─────────────────</span>`,
+          `<span style="color:var(--phosphor)">  ████  ████</span>    OS: SYSTEM://SHREYASH OS`,
+          `<span style="color:var(--phosphor)">  ████  ████</span>    Shell: bash 5.2.21`,
+          `<span style="color:var(--phosphor)">   ██████████</span>   CPU: Neural Engine × 8`,
+          `<span style="color:var(--phosphor)">     ██████</span>     RAM: 64 GB LPDDR5`,
+          `                  Theme: Phosphor Dark`,
+        ],
+        uptime: () => [`Session started at boot`, `System uptime: ${Math.floor(Math.random() * 120 + 30)}m ${Math.floor(Math.random() * 60)}s`, `Active windows: ${Object.keys(openWindows).filter(k => openWindows[k]).length}`],
+        clear: () => { output.innerHTML = ''; return []; },
+      };
+      if (!input) return;
+      input.focus();
+      input.addEventListener('keydown', e => {
+        if (e.key !== 'Enter') return;
+        const cmd = input.value.trim().toLowerCase();
+        input.value = '';
+        // echo command
+        const line = document.createElement('div');
+        line.className = 'term-line';
+        line.innerHTML = `<span style="color:var(--phosphor)">shreyash@sys</span><span style="color:var(--text-faint)">:</span><span style="color:var(--signal)">~</span><span style="color:var(--text-faint)">$</span> <span style="color:var(--text-hi)">${cmd}</span>`;
+        output.appendChild(line);
+        const fn = cmds[cmd];
+        if (fn) {
+          const results = fn();
+          results.forEach(r => {
+            const l = document.createElement('div');
+            l.className = 'term-line out';
+            l.innerHTML = r;
+            output.appendChild(l);
+          });
+        } else if (cmd) {
+          const l = document.createElement('div');
+          l.className = 'term-line err';
+          l.textContent = `command not found: ${cmd}. Try 'help'.`;
+          output.appendChild(l);
+        }
+        output.parentElement.scrollTop = output.parentElement.scrollHeight;
+      });
+    }
+  },
+  contact: {
+    title: 'CONTACT.NET',
+    width: 460, height: 640,
+    content: () => `
+      <div class="xmit-wrap">
+        <div class="xmit-noise"></div>
+        <div class="xmit-scan"></div>
+
+        <div class="xmit-header">
+          <div class="xmit-tag"><div class="status-dot pulse"></div>Incoming Transmission...</div>
+          <div class="xmit-title-row">
+            <h2 class="xmit-title">Open a Channel<span class="blink-cursor" aria-hidden="true"></span></h2>
+          </div>
+          <div class="xmit-sub">Available for freelance work, collabs, and interesting problems. Pick a direct line below, or transmit a message — usually answered same day.</div>
+        </div>
+
+        <div class="xmit-body">
+          <div class="xmit-links">
+            <a class="xmit-link full" href="mailto:dtdshrey@gmail.com">
+              <div class="xmit-link-icon" aria-hidden="true">✉️</div>
+              <div class="xmit-link-body">
+                <div class="xmit-link-label">Email</div>
+                <div class="xmit-link-value">dtdshrey@gmail.com</div>
+              </div>
+            </a>
+            <a class="xmit-link" href="https://github.com/onlyminecraft818-alt" target="_blank" rel="noopener noreferrer">
+              <div class="xmit-link-icon" aria-hidden="true">🐙</div>
+              <div class="xmit-link-body">
+                <div class="xmit-link-label">GitHub</div>
+                <div class="xmit-link-value">onlyminecraft818-alt</div>
+              </div>
+            </a>
+            <a class="xmit-link" href="#" aria-disabled="true" title="LinkedIn link coming soon" onclick="return false;">
+              <div class="xmit-link-icon" aria-hidden="true">💼</div>
+              <div class="xmit-link-body">
+                <div class="xmit-link-label">LinkedIn</div>
+                <div class="xmit-link-value">Connect</div>
+              </div>
+            </a>
+            <a class="xmit-link full" href="#" onclick="downloadResume(); return false;">
+              <div class="xmit-link-icon" aria-hidden="true">📄</div>
+              <div class="xmit-link-body">
+                <div class="xmit-link-label">Resume</div>
+                <div class="xmit-link-value">Download PDF</div>
+              </div>
+            </a>
+          </div>
+
+          <div class="xmit-divider">or transmit a message</div>
+
+          <form class="xmit-form" id="xmit-form" novalidate>
+            <div class="xmit-field" id="xmit-field-name">
+              <input type="text" id="xmit-name" placeholder=" " autocomplete="off" required />
+              <label for="xmit-name">Your name</label>
+              <div class="xmit-field-underline"></div>
+              <div class="xmit-field-meta"><span class="err">Required field</span><span></span></div>
+            </div>
+
+            <div class="xmit-field" id="xmit-field-email">
+              <input type="email" id="xmit-email" placeholder=" " autocomplete="off" required />
+              <label for="xmit-email">Your email</label>
+              <div class="xmit-field-underline"></div>
+              <div class="xmit-field-meta"><span class="err">Enter a valid email</span><span></span></div>
+            </div>
+
+            <div class="xmit-field" id="xmit-field-message">
+              <textarea id="xmit-message" placeholder=" " required></textarea>
+              <label for="xmit-message">Message</label>
+              <div class="xmit-field-underline"></div>
+              <div class="xmit-field-meta"><span class="err">Say something first</span><span id="xmit-count">0 / 500</span></div>
+            </div>
+
+            <button type="submit" class="xmit-submit" id="xmit-submit">
+              <span class="submit-label"><span>▶</span> Send Transmission</span>
+              <div class="xmit-submit-spinner"></div>
+              <div class="xmit-submit-bar"></div>
+            </button>
+          </form>
+
+          <div class="xmit-success" id="xmit-success" style="display:none">
+            <div class="xmit-success-ring"><div class="xmit-success-check">✓</div></div>
+            <div class="xmit-success-title">Transmission Received</div>
+            <div class="xmit-success-desc">Your message has been logged. Expect a reply at the address you sent from — usually within a day.</div>
+            <div class="xmit-success-log" id="xmit-success-log"></div>
+            <button class="xmit-success-reset" id="xmit-reset">Send Another</button>
+          </div>
+        </div>
+      </div>
+    `,
+    afterMount: () => {
+      const form = document.getElementById('xmit-form');
+      if (!form) return;
+      const nameF = document.getElementById('xmit-field-name');
+      const emailF = document.getElementById('xmit-field-email');
+      const msgF = document.getElementById('xmit-field-message');
+      const nameI = document.getElementById('xmit-name');
+      const emailI = document.getElementById('xmit-email');
+      const msgI = document.getElementById('xmit-message');
+      const count = document.getElementById('xmit-count');
+      const submitBtn = document.getElementById('xmit-submit');
+      const successEl = document.getElementById('xmit-success');
+      const successLog = document.getElementById('xmit-success-log');
+      const resetBtn = document.getElementById('xmit-reset');
+
+      msgI.addEventListener('input', () => {
+        const len = msgI.value.length;
+        count.textContent = `${len} / 500`;
+        if (len > 500) msgI.value = msgI.value.slice(0, 500);
+      });
+
+      const emailValid = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+
+      const validate = () => {
+        let ok = true;
+        if (!nameI.value.trim()) { nameF.classList.add('invalid'); ok = false; } else nameF.classList.remove('invalid');
+        if (!emailValid(emailI.value.trim())) { emailF.classList.add('invalid'); ok = false; } else emailF.classList.remove('invalid');
+        if (!msgI.value.trim()) { msgF.classList.add('invalid'); ok = false; } else msgF.classList.remove('invalid');
+        return ok;
+      };
+
+      [nameI, emailI, msgI].forEach(el => {
+        el.addEventListener('input', () => {
+          const fieldWrap = el.closest('.xmit-field');
+          if (fieldWrap.classList.contains('invalid')) {
+            const check = el === nameI ? nameI.value.trim() : el === emailI ? emailValid(emailI.value.trim()) : msgI.value.trim();
+            if (check) fieldWrap.classList.remove('invalid');
+          }
+        });
+      });
+
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+        if (submitBtn.classList.contains('sending')) return;
+        if (!validate()) return;
+
+        submitBtn.classList.add('sending');
+        submitBtn.disabled = true;
+
+        setTimeout(() => {
+          form.style.display = 'none';
+          const now = new Date();
+          successLog.innerHTML = `
+            <div><span>FROM</span> &nbsp;${nameI.value.trim()} &lt;${emailI.value.trim()}&gt;</div>
+            <div><span>SENT</span> &nbsp;${now.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'})} · ${now.toLocaleDateString()}</div>
+            <div><span>STATUS</span> &nbsp;Delivered ✓</div>
+          `;
+          successEl.style.display = 'flex';
+        }, 1150);
+      });
+
+      resetBtn.addEventListener('click', () => {
+        form.reset();
+        count.textContent = '0 / 500';
+        [nameF, emailF, msgF].forEach(f => f.classList.remove('invalid'));
+        submitBtn.classList.remove('sending');
+        submitBtn.disabled = false;
+        successEl.style.display = 'none';
+        form.style.display = 'flex';
+      });
+    }
+  },
+};
+
+// AI chat
+// ─── WINDOW MANAGEMENT ───────────────────────────────────────────────────
+const winPositions = {
+  about: [60, 40], projects: [60, 60], journey: [380, 60], skills: [100, 80],
+  resume: [200, 50], terminal: [80, 100], contact: [300, 60]
+};
+let posOffset = 0;
+
+function openWindow(id) {
+  const def = windowDefs[id];
+  if (!def) return;
+
+  if (openWindows[id]) {
+    focusWindow(id);
+    // If minimized, restore
+    const el = document.getElementById(`win-${id}`);
+    if (el && !el.classList.contains('open')) {
+      el.classList.add('open');
+      el.classList.remove('minimizing');
+    }
+    return;
+  }
+
+  const container = document.getElementById('windows-container');
+  const [bx, by] = winPositions[id] || [100, 80];
+  const x = bx + posOffset * 20;
+  const y = by + posOffset * 20;
+  posOffset = (posOffset + 1) % 5;
+
+  const winEl = document.createElement('div');
+  winEl.id = `win-${id}`;
+  winEl.className = 'window';
+  winEl.style.cssText = `left:${x}px;top:${y}px;width:${def.width}px;height:${def.height}px;z-index:${++zTop}`;
+  
+  winEl.innerHTML = `
+    <div class="win-titlebar" id="titlebar-${id}">
+      <div class="win-controls">
+        <button class="win-btn close" onclick="closeWindow('${id}')" title="Close" aria-label="Close window">${ICON_CLOSE}</button>
+        <button class="win-btn minimize" onclick="minimizeWindow('${id}')" title="Minimize" aria-label="Minimize window">${ICON_MINIMIZE}</button>
+        <button class="win-btn maximize" onclick="maximizeWindow('${id}')" title="Maximize" aria-label="Maximize window" aria-pressed="false">${ICON_MAXIMIZE}</button>
+      </div>
+      <div class="win-title">${def.title}</div>
+      <div class="win-status"><div class="status-dot pulse" style="background:var(--phosphor)"></div></div>
+    </div>
+    <div class="win-body" id="body-${id}">
+      ${def.content()}
+      ${def.footer || ''}
+      <div class="win-scanlines"></div>
+    </div>
+    <div class="win-resize-handle rh-n"></div>
+    <div class="win-resize-handle rh-s"></div>
+    <div class="win-resize-handle rh-e"></div>
+    <div class="win-resize-handle rh-w"></div>
+    <div class="win-resize-handle rh-ne"></div>
+    <div class="win-resize-handle rh-nw"></div>
+    <div class="win-resize-handle rh-se"></div>
+    <div class="win-resize-handle rh-sw"></div>
+  `;
+
+  container.appendChild(winEl);
+  openWindows[id] = true;
+
+  // Set transform-origin near the triggering icon (dock/desktop) for a natural "grow from source" open
+  const sourceIcon = document.querySelector(`.dock-item[data-app="${id}"] .dock-icon`);
+  if (sourceIcon) {
+    const dr = sourceIcon.getBoundingClientRect();
+    const cr = document.getElementById('desktop-area').getBoundingClientRect();
+    const originX = ((dr.left + dr.width / 2 - x - cr.left) / def.width) * 100;
+    winEl.style.setProperty('--origin-x', Math.max(0, Math.min(100, originX)) + '%');
+    winEl.style.setProperty('--origin-y', '100%');
+  } else {
+    winEl.style.setProperty('--origin-x', '50%');
+    winEl.style.setProperty('--origin-y', '0%');
+  }
+
+  // Animate open
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => winEl.classList.add('open'));
+  });
+
+  // Update dock
+  const dot = document.getElementById(`dot-${id}`);
+  if (dot) dot.classList.add('open');
+
+  // Update taskbar
+  updateTaskbar();
+
+  // Focus
+  focusWindow(id);
+
+  // On small/touch screens, fixed pixel-width draggable windows don't fit —
+  // auto-maximize instead so every app is fully usable on a phone.
+  if (isMobileViewport()) {
+    maximizeWindow(id);
+  }
+
+  // Dragging (titlebar) + double-click to maximize
+  makeDraggable(winEl, document.getElementById(`titlebar-${id}`), id);
+  document.getElementById(`titlebar-${id}`).addEventListener('dblclick', e => {
+    if (e.target.closest('.win-controls')) return;
+    maximizeWindow(id);
+  });
+
+  // Resize (8-way)
+  makeResizable(winEl, id);
+
+  // After mount callbacks
+  if (def.afterMount) setTimeout(def.afterMount, 100);
+}
+
+// ─── FOCUS / BLUR ─────────────────────────────────────────────────────────
+function focusWindow(id) {
+  document.querySelectorAll('.window').forEach(w => w.classList.remove('focused'));
+  document.querySelectorAll('.taskbar-task').forEach(t => t.classList.remove('active'));
+  const el = document.getElementById(`win-${id}`);
+  if (el) {
+    el.style.zIndex = ++zTop;
+    el.classList.add('focused');
+  }
+  const task = document.querySelector(`.taskbar-task[data-id="${id}"]`);
+  if (task) task.classList.add('active');
+}
+
+// ─── CLOSE / MINIMIZE ───────────────────────────────────────────────────────
+function closeWindow(id) {
+  const el = document.getElementById(`win-${id}`);
+  if (!el) return;
+  el.classList.remove('open', 'focused');
+  el.classList.add('minimizing');
+  setTimeout(() => { el.remove(); }, 240);
+  delete openWindows[id];
+  const dot = document.getElementById(`dot-${id}`);
+  if (dot) dot.classList.remove('open');
+  updateTaskbar();
+}
+
+function minimizeWindow(id) {
+  const el = document.getElementById(`win-${id}`);
+  if (!el) return;
+  // shrink + fade toward the dock/taskbar for a genuine "genie" feel
+  const dockIcon = document.querySelector(`.dock-item[data-app="${id}"] .dock-icon`) ||
+                    document.getElementById(`taskbar-tasks`);
+  if (dockIcon) {
+    const dr = dockIcon.getBoundingClientRect();
+    const wr = el.getBoundingClientRect();
+    const ox = ((dr.left + dr.width / 2 - wr.left) / wr.width) * 100;
+    const oy = ((dr.top - wr.top) / wr.height) * 100;
+    el.style.setProperty('--origin-x', ox + '%');
+    el.style.setProperty('--origin-y', oy + '%');
+  }
+  el.classList.remove('open', 'focused');
+  updateTaskbar();
+}
+
+// ─── MAXIMIZE / RESTORE ─────────────────────────────────────────────────────
+let maximized = {};
+function maximizeWindow(id) {
+  const el = document.getElementById(`win-${id}`);
+  if (!el) return;
+  const area = document.getElementById('desktop-area');
+  if (maximized[id]) {
+    Object.assign(el.style, maximized[id]);
+    el.classList.remove('maximized');
+    delete maximized[id];
+    syncMaximizeButton(id, false);
+  } else {
+    maximized[id] = { left: el.style.left, top: el.style.top, width: el.style.width, height: el.style.height };
+    const ar = area.getBoundingClientRect();
+    el.style.left = '0px'; el.style.top = '0px';
+    el.style.width = ar.width + 'px'; el.style.height = ar.height + 'px';
+    el.classList.add('maximized');
+    syncMaximizeButton(id, true);
+  }
+  focusWindow(id);
+}
+
+function restoreFromSnapOrMax(id) {
+  const el = document.getElementById(`win-${id}`);
+  if (el && (el.classList.contains('maximized') || el.dataset.snapped)) {
+    if (maximized[id]) { Object.assign(el.style, maximized[id]); delete maximized[id]; }
+    el.classList.remove('maximized');
+    delete el.dataset.snapped;
+    syncMaximizeButton(id, false);
+  }
+}
+
+function updateTaskbar() {
+  const bar = document.getElementById('taskbar-tasks');
+  bar.innerHTML = '';
+  Object.keys(openWindows).forEach(id => {
+    if (!openWindows[id]) return;
+    const def = windowDefs[id];
+    const el = document.getElementById(`win-${id}`);
+    if (!el) return;
+    const isOpen = el.classList.contains('open');
+    const task = document.createElement('div');
+    task.className = `taskbar-task${isOpen ? '' : ''}`;
+    task.setAttribute('data-id', id);
+    task.innerHTML = `<div class="task-dot"></div>${def.title}`;
+    task.onclick = () => {
+      if (!el.classList.contains('open')) {
+        el.classList.add('open');
+        el.classList.remove('minimizing');
+      }
+      focusWindow(id);
+    };
+    bar.appendChild(task);
+  });
+  // Update active
+  document.querySelectorAll('.window.focused').forEach(w => {
+    const wid = w.id.replace('win-', '');
+    const t = document.querySelector(`.taskbar-task[data-id="${wid}"]`);
+    if (t) t.classList.add('active');
+  });
+}
+
+function toggleAllWindows() {
+  const wins = document.querySelectorAll('.window');
+  const anyOpen = [...wins].some(w => w.classList.contains('open'));
+  wins.forEach(w => {
+    if (anyOpen) w.classList.remove('open');
+    else w.classList.add('open');
+  });
+}
+
+// ─── SNAP ZONES ──────────────────────────────────────────────────────────
+const SNAP_MARGIN = 18;      // px from edge that triggers a snap zone
+const SNAP_CORNER = 90;      // px corner hotzone size
+const snapOverlay = document.getElementById('snap-overlay');
+
+function getSnapZone(clientX, clientY, area) {
+  const x = clientX - area.left, y = clientY - area.top;
+  const w = area.width, h = area.height;
+  if (x < SNAP_MARGIN && y < SNAP_CORNER) return 'tl';
+  if (x > w - SNAP_MARGIN && y < SNAP_CORNER) return 'tr';
+  if (x < SNAP_MARGIN && y > h - SNAP_CORNER) return 'bl';
+  if (x > w - SNAP_MARGIN && y > h - SNAP_CORNER) return 'br';
+  if (y < SNAP_MARGIN) return 'top';
+  if (x < SNAP_MARGIN) return 'left';
+  if (x > w - SNAP_MARGIN) return 'right';
+  return null;
+}
+
+function snapZoneRect(zone, area) {
+  const w = area.width, h = area.height;
+  switch (zone) {
+    case 'top':   return { left: 0, top: 0, width: w, height: h };
+    case 'left':  return { left: 0, top: 0, width: w / 2, height: h };
+    case 'right': return { left: w / 2, top: 0, width: w / 2, height: h };
+    case 'tl':    return { left: 0, top: 0, width: w / 2, height: h / 2 };
+    case 'tr':    return { left: w / 2, top: 0, width: w / 2, height: h / 2 };
+    case 'bl':    return { left: 0, top: h / 2, width: w / 2, height: h / 2 };
+    case 'br':    return { left: w / 2, top: h / 2, width: w / 2, height: h / 2 };
+    default: return null;
+  }
+}
+
+function showSnapOverlay(zone, area) {
+  const r = snapZoneRect(zone, area);
+  if (!r) { snapOverlay.classList.remove('show'); return; }
+  snapOverlay.style.left = r.left + 'px';
+  snapOverlay.style.top = r.top + 'px';
+  snapOverlay.style.width = r.width + 'px';
+  snapOverlay.style.height = r.height + 'px';
+  snapOverlay.classList.add('show');
+}
+function hideSnapOverlay() { snapOverlay.classList.remove('show'); }
+
+function applySnap(win, zone, area, id) {
+  const r = snapZoneRect(zone, area);
+  if (!r) return;
+  win.classList.add('interacting');
+  win.style.left = r.left + 'px';
+  win.style.top = r.top + 'px';
+  win.style.width = r.width + 'px';
+  win.style.height = r.height + 'px';
+  win.dataset.snapped = zone;
+  requestAnimationFrame(() => requestAnimationFrame(() => win.classList.remove('interacting')));
+}
+
+// ─── DRAG ────────────────────────────────────────────────────────────────
+function makeDraggable(win, handle, id) {
+  let dragging = false, ox = 0, oy = 0, moved = false;
+  let preSnapRect = null; // remembers size before a drag pulls it out of a snapped/maximized state
+
+  handle.addEventListener('mousedown', e => {
+    if (e.target.closest('.win-controls')) return;
+    if (e.button !== 0) return;
+    if (isMobileViewport()) return; // windows are auto-maximized on mobile; dragging is desktop-only
+    dragging = true;
+    moved = false;
+    const rect = win.getBoundingClientRect();
+    const areaRect = document.getElementById('desktop-area').getBoundingClientRect();
+    ox = e.clientX - rect.left;
+    oy = e.clientY - rect.top;
+    focusWindow(id);
+    win.classList.add('dragging', 'interacting');
+    document.body.style.cursor = 'grabbing';
+    e.preventDefault();
+  });
+
+  document.addEventListener('mousemove', e => {
+    if (!dragging) return;
+    if (!moved) {
+      moved = true;
+      // if window was maximized/snapped, pop it back to a natural size under the cursor
+      if (win.classList.contains('maximized') || win.dataset.snapped) {
+        const wasMaximized = win.classList.contains('maximized');
+        const savedW = wasMaximized ? (maximized[id]?.width || '640px') : '640px';
+        const savedH = wasMaximized ? (maximized[id]?.height || '440px') : '440px';
+        win.classList.remove('maximized');
+        delete win.dataset.snapped;
+        delete maximized[id];
+        syncMaximizeButton(id, false);
+        win.style.width = savedW;
+        win.style.height = savedH;
+        ox = Math.min(ox, win.offsetWidth * 0.4);
+        oy = 18;
+      }
+    }
+    const area = document.getElementById('desktop-area').getBoundingClientRect();
+    let nx = e.clientX - area.left - ox;
+    let ny = e.clientY - area.top - oy;
+    nx = Math.max(-win.offsetWidth + 80, Math.min(area.width - 80, nx));
+    ny = Math.max(0, Math.min(area.height - 32, ny));
+    win.style.left = nx + 'px';
+    win.style.top = ny + 'px';
+
+    const zone = getSnapZone(e.clientX, e.clientY, area);
+    if (zone) showSnapOverlay(zone, area); else hideSnapOverlay();
+  });
+
+  document.addEventListener('mouseup', e => {
+    if (!dragging) return;
+    dragging = false;
+    win.classList.remove('dragging');
+    setTimeout(() => win.classList.remove('interacting'), 20);
+    document.body.style.cursor = '';
+
+    const area = document.getElementById('desktop-area').getBoundingClientRect();
+    const zone = getSnapZone(e.clientX, e.clientY, area);
+    hideSnapOverlay();
+    if (zone && moved) applySnap(win, zone, area, id);
+  });
+}
+
+// ─── RESIZE (8-way) ────────────────────────────────────────────────────────
+function makeResizable(win, id) {
+  const dirs = ['n', 's', 'e', 'w', 'ne', 'nw', 'se', 'sw'];
+  dirs.forEach(dir => {
+    const handle = win.querySelector(`.rh-${dir}`);
+    if (!handle) return;
+    let resizing = false, sw = 0, sh = 0, sl = 0, st = 0, mx = 0, my = 0;
+    const MIN_W = 320, MIN_H = 200;
+
+    handle.addEventListener('mousedown', e => {
+      if (e.button !== 0) return;
+      resizing = true;
+      restoreFromSnapOrMax(id);
+      sw = win.offsetWidth; sh = win.offsetHeight;
+      sl = win.offsetLeft; st = win.offsetTop;
+      mx = e.clientX; my = e.clientY;
+      win.classList.add('resizing', 'interacting');
+      focusWindow(id);
+      e.preventDefault();
+      e.stopPropagation();
+    });
+
+    document.addEventListener('mousemove', e => {
+      if (!resizing) return;
+      const dx = e.clientX - mx, dy = e.clientY - my;
+      let newW = sw, newH = sh, newL = sl, newT = st;
+
+      if (dir.includes('e')) newW = Math.max(MIN_W, sw + dx);
+      if (dir.includes('s')) newH = Math.max(MIN_H, sh + dy);
+      if (dir.includes('w')) {
+        newW = Math.max(MIN_W, sw - dx);
+        newL = sl + (sw - newW);
+      }
+      if (dir.includes('n')) {
+        newH = Math.max(MIN_H, sh - dy);
+        newT = st + (sh - newH);
+      }
+
+      win.style.width = newW + 'px';
+      win.style.height = newH + 'px';
+      win.style.left = newL + 'px';
+      win.style.top = newT + 'px';
+    });
+
+    document.addEventListener('mouseup', () => {
+      if (!resizing) return;
+      resizing = false;
+      win.classList.remove('resizing');
+      setTimeout(() => win.classList.remove('interacting'), 20);
+    });
+  });
+}
+
+// Click on desktop to deselect
+document.getElementById('desktop-area').addEventListener('mousedown', e => {
+  if (e.target === e.currentTarget || e.target.id === 'wallpaper' || e.target.closest('#dock') || e.target.closest('#icon-grid')) return;
+  if (!e.target.closest('.window')) {
+    document.querySelectorAll('.window').forEach(w => w.classList.remove('focused'));
+    document.querySelectorAll('.taskbar-task').forEach(t => t.classList.remove('active'));
+  }
+});
+
+// Clicking windows focuses them
+document.addEventListener('mousedown', e => {
+  const win = e.target.closest('.window');
+  if (win) {
+    const id = win.id.replace('win-', '');
+    focusWindow(id);
+  }
+});
+
+// ─── KEYBOARD SHORTCUTS (macOS/Win11-style) ─────────────────────────────
+document.addEventListener('keydown', e => {
+  const focused = document.querySelector('.window.focused');
+  if (!focused) return;
+  const id = focused.id.replace('win-', '');
+
+  // Cmd/Ctrl+W closes focused window
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'w') {
+    e.preventDefault();
+    closeWindow(id);
+    return;
+  }
+  // Cmd/Ctrl+M minimizes
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'm') {
+    e.preventDefault();
+    minimizeWindow(id);
+    return;
+  }
+  // Win+Up / Cmd+Ctrl+F maximizes, Win+Down restores
+  if ((e.metaKey && e.ctrlKey && e.key.toLowerCase() === 'f')) {
+    e.preventDefault();
+    maximizeWindow(id);
+    return;
+  }
+});
+</script>
+</body>
+</html>
